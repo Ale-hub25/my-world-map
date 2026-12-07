@@ -13,6 +13,8 @@ const translations = {
         lblSelectCategory: "Seleziona Categoria / Emoji", lblCustomEmoji: "Oppure Emoji Personalizzata",
         lblTags: "Tag (separati da virgola)", lblUploadPhoto: "Carica Foto", dropPhotoText: "Trascina qui un'immagine o sfoglia",
         lblNotes: "Note / Ricordi", btnSavePin: "Salva Pin", btnClose: "Chiudi", 
+        lblPinDate: "Data / Anno (opzionale)",
+        phPinDate: "Es. 2000 o 05/2000",
         
         lblFlyAirport: "✈️ Vola verso un altro Aeroporto conosciuto:",
         selectDestination: "Seleziona destinazione...", btnFly: "Vola ✈️", 
@@ -84,7 +86,12 @@ const translations = {
         optCulture: "🏛️ Cultura / Monumento",
         optShopping: "🛍️ Shopping / Negozio",
         optSport: "🏋️ Sport / Palestra",
-        optRelax: "🎭 Svago / Cinema / Teatro"
+        optRelax: "🎭 Svago / Cinema / Teatro",
+
+        welcomeTitle: "👋 Benvenuto su My World Map!",
+        welcomeStep1: "<b>1. Per iniziare aggiungi una città nel Profilo 👤:</b> registra prima una città tra <i>Città Principali</i>, <i>Luoghi Conosciuti</i> o <i>Città Visitate</i> per sbloccare l'area.",
+        welcomeStep2: "<b>2. Inserisci i tuoi PIN:</b> usa il pulsante del mirino/aggiunta sulla mappa per posizionare i pin 📍",
+        welcomeBtnGotIt: "Ho capito"
     },
     en: {
         searchPlaceholder: "🔍 Search city or location...",
@@ -100,6 +107,8 @@ const translations = {
         lblSelectCategory: "Select Category / Emoji", lblCustomEmoji: "Or Custom Emoji",
         lblTags: "Tags (comma separated)", lblUploadPhoto: "Upload Photo", dropPhotoText: "Drag image here or browse",
         lblNotes: "Notes / Memories", btnSavePin: "Save Pin", btnClose: "Close", 
+        lblPinDate: "Date / Year (optional)",
+        phPinDate: "E.g. 2000 or 05/2000",
         
         lblFlyAirport: "✈️ Fly to another known Airport:",
         selectDestination: "Select destination...", btnFly: "Fly ✈️", 
@@ -171,7 +180,12 @@ const translations = {
         optCulture: "🏛️ Culture / Monument",
         optShopping: "🛍️ Shopping / Store",
         optSport: "🏋️ Sport / Gym",
-        optRelax: "🎭 Leisure / Cinema / Theater"
+        optRelax: "🎭 Leisure / Cinema / Theater",
+
+        welcomeTitle: "👋 Welcome to My World Map!",
+        welcomeStep1: "<b>1. First, add a city in Profile 👤:</b> first add a city under <i>Main Cities</i>, <i>Known Places</i>, or <i>Visited Cities</i> to unlock the area.",
+        welcomeStep2: "<b>2. Place your PINs:</b> use the add/picker button on the map to place pins 📍",
+        welcomeBtnGotIt: "Got it"
     }
 };
 
@@ -196,11 +210,14 @@ if (!uniqueUserId) {
     localStorage.setItem('My World Map_userId', uniqueUserId);
 }
 
+const hasSavedUserProfile = Boolean(localStorage.getItem('My World Map_user'));
+const detectedDefaultLang = (typeof navigator !== 'undefined' && navigator.language && navigator.language.toLowerCase().startsWith('it')) ? 'it' : 'en';
+
 let userProfile = JSON.parse(localStorage.getItem('My World Map_user')) || { 
     name: "Utente", 
     userId: uniqueUserId,
     avatar: "",
-    language: "it",
+    language: detectedDefaultLang,
     privacy: "all",
     mainCities: [],     
     knownPlaces: [],    
@@ -208,6 +225,9 @@ let userProfile = JSON.parse(localStorage.getItem('My World Map_user')) || {
     friends: []
 };
 
+if (!hasSavedUserProfile && typeof localStorage !== 'undefined') {
+    localStorage.setItem('My World Map_user', JSON.stringify(userProfile));
+}
 let savedMapState = null;
 try {
     savedMapState = JSON.parse(localStorage.getItem('My World Map_lastView'));
@@ -296,6 +316,10 @@ function applyLanguageTranslations() {
 
     const noteInp = document.getElementById('noteInput');
     if (noteInp) noteInp.placeholder = dict.phNoteInput;
+    const pinDateInp = document.getElementById('pinDateInput');
+    if (pinDateInp) pinDateInp.placeholder = dict.phPinDate;
+    const lblPinDate = document.getElementById('lblPinDate');
+    if (lblPinDate) lblPinDate.textContent = dict.lblPinDate;
 
     const profNameInp = document.getElementById('profileNameInput');
     if (profNameInp) profNameInp.placeholder = dict.phProfileName;
@@ -545,8 +569,8 @@ map.on('load', () => {
     renderMarkers();
     updateMacroCityMarkers();
     updateBoundariesAndUnexploredLayer();
-    avviaAdMob();
     setupAntarcticaEasterEgg();
+    showFirstLaunchWelcomeIfNeeded();
 });
 
 map.on('styledata', () => {
@@ -986,13 +1010,27 @@ if (searchInput) {
         if (query.length < 3) return searchSuggestions.classList.add("hidden");
 
         searchDebounceTimeout = setTimeout(() => {
-            fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=5`)
+            const bounds = map.getBounds();
+            const center = map.getCenter();
+            const lang = userProfile.language || 'it';
+            const viewbox = `${bounds.getWest()},${bounds.getSouth()},${bounds.getEast()},${bounds.getNorth()}`;
+            const url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=${encodeURIComponent(lang)}&viewbox=${encodeURIComponent(viewbox)}&bounded=0&q=${encodeURIComponent(query)}&limit=8`;
+
+            fetch(url)
                 .then(res => res.json())
                 .then(data => {
                     searchSuggestions.innerHTML = "";
                     if (data && data.length > 0) {
-                        data.forEach(item => {
-                            const div = document.createElement("div"); div.className = "suggestion-item"; div.textContent = item.display_name;
+                        const sorted = data.slice().sort((a, b) => {
+                            const distA = Math.hypot(parseFloat(a.lat) - center.lat, parseFloat(a.lon) - center.lng);
+                            const distB = Math.hypot(parseFloat(b.lat) - center.lat, parseFloat(b.lon) - center.lng);
+                            return distA - distB;
+                        }).slice(0, 5);
+
+                        sorted.forEach(item => {
+                            const div = document.createElement("div");
+                            div.className = "suggestion-item";
+                            div.textContent = item.display_name;
                             div.addEventListener("click", () => selectSearchResult(item));
                             searchSuggestions.appendChild(div);
                         });
@@ -1022,7 +1060,7 @@ function selectSearchResult(item) {
     el.style.alignItems = 'center';
     el.style.justifyContent = 'center';
     el.style.fontSize = '20px';
-    el.style.zIndex = '999999';
+    el.style.zIndex = '5';
     el.innerHTML = '🎯';
 
     tempSearchMarker = new maplibregl.Marker({ element: el })
@@ -1211,7 +1249,6 @@ if (applyStyleBtn) {
         applyMapColors(); 
         renderMarkers(); 
         document.getElementById('styleModal').classList.remove('open');
-        nascondiBanner();
     });
 }
 
@@ -1414,7 +1451,6 @@ if (saveProfileAvatarBtn) {
         saveState(); 
         loadProfileUI(); 
         document.getElementById("profileModal").classList.remove("open");
-        nascondiBanner();
     });
 }
 const saveSettingsBtn = document.getElementById("saveSettingsBtn");
@@ -1427,8 +1463,7 @@ if (saveSettingsBtn) {
         saveState();
         applyLanguageTranslations();
         document.getElementById("settingsModal").classList.remove("open");
-        nascondiBanner();
-    });
+         });
 }
 
 const placeSheet = document.getElementById("placeSheet");
@@ -1446,6 +1481,18 @@ function openPlace(id) {
     document.getElementById("placeCategory").textContent = `${place.icon} ${place.category}`;
     document.getElementById("placeNote").textContent = place.note || dict.noNotes;
 
+let dateEl = document.getElementById("placeDate");
+if (!dateEl) {
+    dateEl = document.createElement("div");
+    dateEl.id = "placeDate";
+    dateEl.style.fontSize = "0.85rem";
+    dateEl.style.opacity = "0.85";
+    dateEl.style.marginTop = "4px";
+    dateEl.style.color = "#38bdf8";
+    document.getElementById("placeCategory").insertAdjacentElement("afterend", dateEl);
+}
+dateEl.textContent = place.date ? `📅 ${place.date}` : "";
+dateEl.style.display = place.date ? "block" : "none";
     let coordsEl = document.getElementById("placeCoords");
     if (!coordsEl) {
         coordsEl = document.createElement("div"); 
@@ -1721,6 +1768,7 @@ if (editPlaceBtn) {
         document.getElementById("customEmojiInput").value = place.icon;
         document.getElementById("tagsInput").value = (place.tags || []).join(",");
         document.getElementById("noteInput").value = place.note || "";
+        if (document.getElementById("pinDateInput")) document.getElementById("pinDateInput").value = place.date || "";
         
         if (place.photo) {
             currentBase64Photo = place.photo; 
@@ -1733,7 +1781,7 @@ if (editPlaceBtn) {
 
         if (placeSheet) placeSheet.classList.remove("open"); 
         document.getElementById("addModal").classList.add("open");
-        mostraBanner();
+        ;
     });
 }
 
@@ -1827,10 +1875,11 @@ if (confirmPick) {
         document.getElementById("customEmojiInput").value = "";
         document.getElementById("tagsInput").value = ""; 
         document.getElementById("noteInput").value = ""; 
+        if (document.getElementById("pinDateInput")) document.getElementById("pinDateInput").value = "";
         if(removePhotoBtn) removePhotoBtn.click();
+        removeTempSearchMarker();
         document.getElementById("mapPicker").classList.add("hidden"); 
-        document.getElementById("addModal").classList.add("open");
-        mostraBanner();
+        document.getElementById("addModal").classList.add("open");        
     });
 }
 
@@ -1854,10 +1903,10 @@ if (savePlace) {
             places[currentSelectedPlaceId].tags = document.getElementById("tagsInput").value.split(",");
             places[currentSelectedPlaceId].photo = currentBase64Photo; 
             places[currentSelectedPlaceId].note = document.getElementById("noteInput").value || dict.noNotes;
+            places[currentSelectedPlaceId].date = document.getElementById("pinDateInput") ? document.getElementById("pinDateInput").value.trim() : "";
             renderMarkers(); 
             saveState(); 
             document.getElementById("addModal").classList.remove("open"); 
-            nascondiBanner();
             openPlace(currentSelectedPlaceId);
         } else {
             const id = `place-${Date.now()}`;
@@ -1868,6 +1917,7 @@ if (savePlace) {
                 tags: document.getElementById("tagsInput").value.split(","), 
                 photo: currentBase64Photo, 
                 note: document.getElementById("noteInput").value || dict.noNotes, 
+                date: document.getElementById("pinDateInput") ? document.getElementById("pinDateInput").value.trim() : "",
                 lat: pendingCoords.lat, 
                 lng: pendingCoords.lng
             };
@@ -1875,7 +1925,7 @@ if (savePlace) {
             renderMarkers(); 
             saveState(); 
             document.getElementById("addModal").classList.remove("open"); 
-            nascondiBanner();
+            ;
             openPlace(id);
         }
     });
@@ -1885,7 +1935,7 @@ const closeModal = document.getElementById("closeModal");
 if (closeModal) {
     closeModal.addEventListener("click", () => { 
         document.getElementById("addModal").classList.remove("open"); 
-        nascondiBanner();
+        ;
         removeTempSearchMarker(); 
     });
 }
@@ -2192,7 +2242,7 @@ if (settingsButton) {
     settingsButton.addEventListener("click", () => {
         loadSettingsUI();
         document.getElementById("settingsModal").classList.add("open");
-        mostraBanner();
+        ;
     });
 }
 
@@ -2203,8 +2253,8 @@ if (closeSheet) closeSheet.addEventListener("click", () => {
 
 const styleButton = document.getElementById("styleButton");
 const closeStyle = document.getElementById("closeStyle");
-if (styleButton) styleButton.addEventListener("click", () => { loadStyleUI(); document.getElementById("styleModal").classList.add("open"); mostraBanner(); });
-if (closeStyle) closeStyle.addEventListener("click", () => { document.getElementById("styleModal").classList.remove("open"); nascondiBanner(); });
+if (styleButton) styleButton.addEventListener("click", () => { loadStyleUI(); document.getElementById("styleModal").classList.add("open"); ; });
+if (closeStyle) closeStyle.addEventListener("click", () => { document.getElementById("styleModal").classList.remove("open"); ; });
 
 const profileNavBtn = document.getElementById("profileNavBtn");
 const closeProfile = document.getElementById("closeProfile");
@@ -2213,13 +2263,13 @@ if (profileNavBtn) {
         e.stopPropagation(); 
         loadProfileUI(); 
         document.getElementById("profileModal").classList.add("open"); 
-        mostraBanner();
+        ;
     });
 }
 if (closeProfile) {
     closeProfile.addEventListener("click", () => {
         document.getElementById("profileModal").classList.remove("open");
-        nascondiBanner();
+        ;
     });
 }
 
@@ -2383,110 +2433,58 @@ function isPointInsideGeojson(point, geojson) {
     return false;
 }
 
-
 // ==========================================
-// 📢 GESTIONE GOOGLE ADMOB (COMPLETA E SICURA)
+// 👋 AVVISO DI BENVENUTO AL PRIMO AVVIO
 // ==========================================
-let isBannerCreated = false;
+const WELCOME_SEEN_STORAGE_KEY = 'My World Map_seenWelcome_v1';
 
-// ID UFFICIALI DI TEST GOOGLE
-const TEST_BANNER_ID = 'ca-app-pub-3940256099942544/6300978111';
-const TEST_APP_OPEN_ID = 'ca-app-pub-3940256099942544/9257395921';
-
-// I TUOI ID REALI (per la pubblicazione)
-// const PROD_BANNER_ID = 'ca-app-pub-5453612296155947/9096790539';
-// const PROD_APP_OPEN_ID = 'ca-app-pub-5453612296155947/7395686891';
-
-function getAdMobPlugin() {
-    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
-        return window.Capacitor.Plugins.AdMob;
+function showFirstLaunchWelcomeIfNeeded() {
+    try {
+        if (localStorage.getItem(WELCOME_SEEN_STORAGE_KEY) === 'true') {
+            return;
+        }
+    } catch (e) {
+        // Se localStorage non è accessibile, prosegue comunque senza bloccare l'app
     }
-    return null;
-}
 
-// ==========================================
-// APP OPEN AD - PUBBLICITÀ ALL'APERTURA
-// ==========================================
-async function avviaAdMob() {
-    const AdMob = getAdMobPlugin();
-
-    if (!AdMob) {
-        console.log('AdMob non attivo (normale se testato da browser web)');
+    if (document.getElementById('firstLaunchWelcomeModal')) {
         return;
     }
 
-    try {
-        await AdMob.initialize({
-            initializeForTesting: true
+    const lang = userProfile.language || 'it';
+    const dict = translations[lang] || translations.it;
+
+    const overlay = document.createElement('div');
+    overlay.id = 'firstLaunchWelcomeModal';
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.78);z-index:1000000;display:flex;align-items:center;justify-content:center;padding:16px;';
+
+    overlay.innerHTML = `
+        <div style="background:#1e293b;color:#f8fafc;padding:22px;border-radius:16px;width:100%;max-width:420px;box-shadow:0 14px 34px rgba(0,0,0,0.65);display:flex;flex-direction:column;gap:14px;border:1px solid #334155;line-height:1.45;">
+            <h3 style="margin:0;font-size:18px;color:#38bdf8;">${dict.welcomeTitle}</h3>
+            <p style="margin:0;font-size:13.5px;color:#e2e8f0;">${dict.welcomeStep1}</p>
+            <p style="margin:0;font-size:13.5px;color:#cbd5e1;">${dict.welcomeStep2}</p>
+            <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+                <button id="dismissFirstLaunchWelcomeBtn" style="background:#0284c7;color:#ffffff;border:none;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px;">${dict.welcomeBtnGotIt}</button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    const dismissBtn = document.getElementById('dismissFirstLaunchWelcomeBtn');
+    if (dismissBtn) {
+        dismissBtn.addEventListener('click', () => {
+            try {
+                localStorage.setItem(WELCOME_SEEN_STORAGE_KEY, 'true');
+            } catch (e) {}
+            overlay.remove();
         });
-
-        await AdMob.addListener('appOpenAdFailedToLoad', (error) => {
-            console.error('App Open Ad non caricato:', error);
-        });
-
-        await AdMob.addListener('appOpenAdFailedToShow', (error) => {
-            console.error('App Open Ad non visualizzato:', error);
-        });
-
-        console.log('Caricamento App Open Ad in corso...');
-
-        const loadedAd = await AdMob.loadAppOpen({
-            adId: TEST_APP_OPEN_ID
-        });
-
-        console.log('App Open Ad caricato:', loadedAd.adUnitId);
-
-        const status = await AdMob.isAppOpenLoaded({
-            adId: loadedAd.adUnitId
-        });
-
-        if (status.value) {
-            await AdMob.showAppOpen({
-                adId: loadedAd.adUnitId
-            });
-
-            console.log('App Open Ad visualizzato correttamente');
-        } else {
-            console.warn('App Open Ad non disponibile');
-        }
-
-    } catch (e) {
-        console.error('Errore AdMob App Open:', e);
     }
 }
 
-async function mostraBanner() {
-    const AdMob = getAdMobPlugin();
-    if (!AdMob) return;
-
-    try {
-        if (isBannerCreated) {
-            await AdMob.resumeBanner();
-            return;
-        }
-
-        await AdMob.showBanner({
-            adId: TEST_BANNER_ID,
-            position: 'BOTTOM_CENTER',
-            size: 'BANNER',
-            margin: 0,
-            isTesting: true
-        });
-
-        isBannerCreated = true;
-
-    } catch (e) {
-        console.error('Errore mostraBanner:', e);
-    }
-}
-
-async function nascondiBanner() {
-    const AdMob = getAdMobPlugin();
-    if (!AdMob || !isBannerCreated) return;
-
-    try {
-        await AdMob.hideBanner();
-    } catch (e) {
-        console.error('Errore nascondiBanner:', e);
-    }
-}
+// ==========================================
+// 📢 PUBBLICITÀ ADMOB DISATTIVATA PER REVISIONE
+// ==========================================
+async function avviaAdMob() {}
+async function mostraBanner() {}
+async function nascondiBanner() {}
