@@ -44,7 +44,7 @@ const translations = {
 
         statsExploredCities: "🏙️ Città esplorate:", statsExploredCountries: "🌍 Paesi esplorati:",
         statsMarkedPlaces: "📍 Luoghi segnati:", statsMainCities: "🏠 Città principali:",
-        statsAirportsUsed: "✈️ Aeroporti usati:", statsTerritory: "🗺️ Territorio:",
+        statsAirportsUsed: "✈️ Aeroporti usati:", statMostActiveYear: "Anno più attivo",
 
         diaryTitle: "📖 Diario di Viaggio",
         diarySubtitle: "Seleziona una città visitata per esplorare tutti i pin e i ricordi georeferenziati associati.",
@@ -138,7 +138,7 @@ const translations = {
 
         statsExploredCities: "🏙️ Explored cities:", statsExploredCountries: "🌍 Explored countries:",
         statsMarkedPlaces: "📍 Marked places:", statsMainCities: "🏠 Main cities:",
-        statsAirportsUsed: "✈️ Airports used:", statsTerritory: "🗺️ Territory:",
+        statsAirportsUsed: "✈️ Airports used:", statMostActiveYear: "Most active year",
 
         diaryTitle: "📖 Travel Diary",
         diarySubtitle: "Select a visited city to explore all associated pins and geo-referenced memories.",
@@ -1411,6 +1411,24 @@ function updateProfileStats() {
     let polygonCount = allCities.filter(c => c.geojson).length;
     let explorationPercent = Math.min(100, (polygonCount * 2.5 + uniqueCitiesCount * 1.5)).toFixed(1);
 
+const yearCounts = {};
+Object.values(places || {}).forEach(p => {
+    if (!p || !p.date) return;
+    const match = String(p.date).match(/\b(19|20)\d{2}\b/);
+    if (match) {
+        const yr = match[0];
+        yearCounts[yr] = (yearCounts[yr] || 0) + 1;
+    }
+});
+
+let mostActiveYear = "—";
+let maxYearCount = 0;
+Object.entries(yearCounts).forEach(([yr, count]) => {
+    if (count > maxYearCount) {
+        maxYearCount = count;
+        mostActiveYear = `${yr} (${count})`;
+    }
+});
     const statsContainer = document.getElementById("advancedStatsContainer");
     if (statsContainer) {
         statsContainer.innerHTML = `
@@ -1420,7 +1438,7 @@ function updateProfileStats() {
                 <div>${dict.statsMarkedPlaces} <b>${totalPins}</b></div>
                 <div>${dict.statsMainCities} <b>${mainCitiesCount}</b></div>
                 <div>${dict.statsAirportsUsed} <b>${airportsCount}</b></div>
-                <div>${dict.statsTerritory} <b>${explorationPercent}%</b></div>
+                <div>${dict.statMostActiveYear} <b>${mostActiveYear}</b></div>
             </div>
         `;
     }
