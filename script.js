@@ -29,6 +29,8 @@ const translations = {
         safetyBlockMsg: "⚠️ Non puoi posizionare pin fuori dai confini delle tue città o luoghi conosciuti.",
         helpSec3Title: "✈️ Voli Animati tra Aeroporti",
         helpSec3Text: "Quando selezioni la categoria Aeroporto per un pin, apri la sua scheda per scegliere un altro aeroporto memorizzato e spiccare il volo.",
+		helpSec4Title: "🎯 Posti / Città da Visitare",
+        helpSec4Text: "Dal Profilo puoi salvare luoghi, città o paesi che vorresti visitare. Restano visibili sulla mappa con un bordo tratteggiato bianco e un bersaglio fisso, ma non consentono di inserire pin finché non li aggiungi tra i luoghi conosciuti o visitati.",
         btnSaveSettings: "Salva e Chiudi", 
 
         styleModalTitle: "Personalizza Mappa", lblIconStyle: "Stile Icona Marker (Fisso)",
@@ -40,7 +42,13 @@ const translations = {
         profileTitle: "Profilo Utente", lblUserName: "Nome Utente", lblLanguage: "Lingua Applicazione / Language",
         lblAvatarUpload: "Carica Foto Profilo", avatarUploadText: "Clicca qui per caricare l'immagine", 
         lblKnownPlaces: "Luoghi Conosciuti", lblMainCities: "🏠 Città Principali (Max 2)", lblKnownSection: "📌 Luoghi Conosciuti",
-        lblVisitedCities: "✈️ Città Visitate & Diario", btnSaveProfile: "Salva Profilo", openDiary: "📖 Apri Diario di Viaggio",
+        knownPlacesSubtitle: "Aggiungi o rimuovi i luoghi conosciuti per sbloccare le aree sulla mappa.",
+        knownNoPlaces: "Nessun luogo conosciuto aggiunto.",
+        lblWishlistSection: "🎯 Luoghi / Città da Visitare",
+        wishlistSubtitle: "Aggiungi città, paesi o luoghi che vorresti visitare per fissare un obiettivo sulla mappa.",
+        wishlistNoPlaces: "Nessun posto o città da visitare aggiunto.",
+        phWishlistCity: "Aggiungi posto o città da visitare...",
+        lblVisitedCities: "✈️ Città Visitate & Diario", btnSaveProfile: "Salva Profilo", openDiary: "📖 Luoghi Visitati e Diario di Viaggio",
 
         statsExploredCities: "🏙️ Città esplorate:", statsExploredCountries: "🌍 Paesi esplorati:",
         statsMarkedPlaces: "📍 Luoghi segnati:", statsMainCities: "🏠 Città principali:",
@@ -91,7 +99,12 @@ const translations = {
         welcomeTitle: "👋 Benvenuto su My World Map!",
         welcomeStep1: "<b>1. Per iniziare aggiungi una città nel Profilo 👤:</b> registra prima una città tra <i>Città Principali</i>, <i>Luoghi Conosciuti</i> o <i>Città Visitate</i> per sbloccare l'area.",
         welcomeStep2: "<b>2. Inserisci i tuoi PIN:</b> usa il pulsante del mirino/aggiunta sulla mappa per posizionare i pin 📍",
-        welcomeBtnGotIt: "Ho capito"
+        welcomeBtnGotIt: "Ho capito",
+		
+		gpsNearestPin: "📏 Più vicino (in linea d'aria):",
+        gpsNoSavedPins: "📏 Nessun pin salvato con cui confrontare la distanza.",
+        gpsCreatePinBtn: "📍 Posiziona PIN qui",
+		wishlistTag: "Da visitare"
     },
     en: {
         searchPlaceholder: "🔍 Search city or location...",
@@ -123,6 +136,8 @@ const translations = {
         safetyBlockMsg: "⚠️ You cannot place pins outside the boundaries of your cities or known places.",
         helpSec3Title: "✈️ Animated Flights Between Airports",
         helpSec3Text: "When you select the Airport category for a pin, open its sheet to choose another stored airport and take flight.",
+		helpSec4Title: "🎯 Places / Cities to Visit",
+        helpSec4Text: "From your Profile you can save places, cities, or countries you want to visit. They appear on the map with a white dashed outline and a fixed target, but do not unlock pin placement until added to your known or visited places.",
         btnSaveSettings: "Save and Close", 
 
         styleModalTitle: "Customize Map", lblIconStyle: "Marker Icon Style (Fixed)",
@@ -134,7 +149,13 @@ const translations = {
         profileTitle: "User Profile", lblUserName: "User Name", lblLanguage: "App Language",
         lblAvatarUpload: "Upload Profile Picture", avatarUploadText: "Click here to upload image", 
         lblKnownPlaces: "Known Places", lblMainCities: "🏠 Main Cities (Max 2)", lblKnownSection: "📌 Known Places",
-        lblVisitedCities: "✈️ Visited Cities & Diary", btnSaveProfile: "Save Profile", openDiary: "📖 Open Travel Diary",
+        knownPlacesSubtitle: "Add or remove known places to unlock areas on the map.",
+        knownNoPlaces: "No known places added yet.",
+        lblWishlistSection: "🎯 Places / Cities to Visit",
+        wishlistSubtitle: "Add cities, countries, or places you'd like to visit to set a target on the map.",
+        wishlistNoPlaces: "No places or cities to visit added yet.",
+        phWishlistCity: "Add place or city to visit...",
+        lblVisitedCities: "✈️ Visited Cities & Diary", btnSaveProfile: "Save Profile", openDiary: "📖 Visited Places and Travel Diary",
 
         statsExploredCities: "🏙️ Explored cities:", statsExploredCountries: "🌍 Explored countries:",
         statsMarkedPlaces: "📍 Marked places:", statsMainCities: "🏠 Main cities:",
@@ -185,7 +206,12 @@ const translations = {
         welcomeTitle: "👋 Welcome to My World Map!",
         welcomeStep1: "<b>1. First, add a city in Profile 👤:</b> first add a city under <i>Main Cities</i>, <i>Known Places</i>, or <i>Visited Cities</i> to unlock the area.",
         welcomeStep2: "<b>2. Place your PINs:</b> use the add/picker button on the map to place pins 📍",
-        welcomeBtnGotIt: "Got it"
+        welcomeBtnGotIt: "Got it",
+		
+		gpsNearestPin: "📏 Nearest (as the crow flies):",
+        gpsNoSavedPins: "📏 No saved pins to compare distance with.",
+        gpsCreatePinBtn: "📍 Place PIN here",
+		wishlistTag: "To visit"
     }
 };
 
@@ -222,6 +248,7 @@ let userProfile = JSON.parse(localStorage.getItem('My World Map_user')) || {
     mainCities: [],     
     knownPlaces: [],    
     visitedCities: [],
+    wishlistPlaces: [],
     friends: []
 };
 
@@ -304,6 +331,9 @@ function applyLanguageTranslations() {
 
     const visitedCityInp = document.getElementById('visitedCitySearchInput');
     if (visitedCityInp) visitedCityInp.placeholder = dict.phVisitedCity;
+
+   const wishlistCityInp = document.getElementById('wishlistCitySearchInput');
+   if (wishlistCityInp) wishlistCityInp.placeholder = dict.phWishlistCity;
 
     const placeInp = document.getElementById('placeInput');
     if (placeInp) placeInp.placeholder = dict.phPlaceInput;
@@ -553,13 +583,69 @@ function playSound(type) {
         osc.start(now);
         noise.stop(now + duration);
         osc.stop(now + duration);
+
+    } else if (type === 'page') {
+        try {
+            const runPageSound = () => {
+                if (!audioCtx) return;
+                const t = audioCtx.currentTime;
+                const duration = 0.60;
+                const bufferSize = Math.max(1, Math.floor(audioCtx.sampleRate * duration));
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = noiseBuffer.getChannelData(0);
+
+                for (let i = 0; i < bufferSize; i++) {
+                    const pos = i / bufferSize;
+                    const firstPass = pos < 0.55 ? Math.sin((pos / 0.55) * Math.PI) * 0.65 : 0;
+                    const secondPass = pos >= 0.35 ? Math.sin(((pos - 0.35) / 0.65) * Math.PI) * 1.0 : 0;
+                    const microGrain = 0.75 + 0.25 * Math.sin(i * 0.45);
+                    data[i] = (Math.random() * 2 - 1) * (firstPass + secondPass) * microGrain;
+                }
+
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = noiseBuffer;
+
+                const highpass = audioCtx.createBiquadFilter();
+                highpass.type = 'highpass';
+                highpass.frequency.setValueAtTime(900, t);
+
+                const bandpass = audioCtx.createBiquadFilter();
+                bandpass.type = 'bandpass';
+                bandpass.Q.value = 1.3;
+                bandpass.frequency.setValueAtTime(1400, t);
+                bandpass.frequency.exponentialRampToValueAtTime(3600, t + 0.13);
+                bandpass.frequency.exponentialRampToValueAtTime(1800, t + duration);
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.001, t);
+                gain.gain.linearRampToValueAtTime(0.25, t + 0.04);
+                gain.gain.linearRampToValueAtTime(0.12, t + 0.11);
+                gain.gain.linearRampToValueAtTime(0.15, t + 0.15);
+                gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+
+                noise.connect(highpass);
+                highpass.connect(bandpass);
+                bandpass.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                noise.start(t);
+                noise.stop(t + duration);
+            };
+
+            if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
+                audioCtx.resume().then(runPageSound).catch(runPageSound);
+            } else {
+                runPageSound();
+            }
+        } catch (e) {
+            console.warn('Errore suono pagina:', e);
+        }
     }
 }
 
 ['click', 'touchstart', 'mousemove'].forEach(evtType => {
     document.addEventListener(evtType, () => initSoundscapes(), { once: true });
 });
-
 map.on('load', () => {
     applyLanguageTranslations();
     enable3DBuildings();
@@ -569,12 +655,19 @@ map.on('load', () => {
     renderMarkers();
     updateMacroCityMarkers();
     updateBoundariesAndUnexploredLayer();
+	updateWishlistMapLayer()
     setupAntarcticaEasterEgg();
     showFirstLaunchWelcomeIfNeeded();
 });
 
+let styledataTimer = null;
 map.on('styledata', () => {
-    applyMapColors();
+    if (!map.isStyleLoaded()) return;
+    clearTimeout(styledataTimer);
+    styledataTimer = setTimeout(() => {
+        applyMapColors();
+        updateWishlistMapLayer();
+    }, 150);
 });
 
 map.on('moveend', () => {
@@ -637,7 +730,7 @@ function enable3DBuildings() {
                         'fill-extrusion-base': [
                             'coalesce', ['to-number', ['get', 'render_min_height']], ['to-number', ['get', 'min_height']], 0
                         ],
-                        'fill-extrusion-opacity': 0.95,
+                        'fill-extrusion-opacity': 1,
                         'fill-extrusion-vertical-gradient': true
                     }
                 };
@@ -655,65 +748,96 @@ function applyMapColors() {
     if (!map || !map.getStyle()) return;
     const c = userMapStyle.colors;
 
-    const landcoverExpression = [
-        'case',
-        ['==', ['get', 'subclass'], 'beach'], c.beaches,
-        ['in', ['get', 'subclass'], ['literal', ['park', 'garden', 'forest', 'grassland', 'wood']]], c.parks,
-        ['==', ['get', 'class'], 'sand'], c.beaches,
-        ['in', ['get', 'class'], ['literal', ['wood', 'grass']]], c.parks,
-        c.land
-    ];
-
-    function setPaintIfChanged(layerId, property, value) {
-        try {
-            const current = map.getPaintProperty(layerId, property);
-            if (JSON.stringify(current) !== JSON.stringify(value)) {
-                map.setPaintProperty(layerId, property, value);
-            }
-        } catch (e) {}
-    }
-
     map.getStyle().layers.forEach(layer => {
-        const id = layer.id.toLowerCase();
-        const sourceLayer = (layer['source-layer'] || '').toLowerCase();
+        const id = layer.id;
+        const lowerId = id.toLowerCase();
 
         try {
             if (layer.type === 'background') {
-                setPaintIfChanged(layer.id, 'background-color', c.land);
+                map.setPaintProperty(id, 'background-color', c.land);
             }
+
             if (layer.type === 'fill') {
-                if (sourceLayer === 'landcover') {
-                    setPaintIfChanged(layer.id, 'fill-color', landcoverExpression);
-                } else if (/water/.test(id)) {
-                    setPaintIfChanged(layer.id, 'fill-color', c.water);
-                } else if (/beach|sand/.test(id)) {
-                    setPaintIfChanged(layer.id, 'fill-color', c.beaches);
-                } else if (/park|wood|forest|garden|grass/.test(id)) {
-                    setPaintIfChanged(layer.id, 'fill-color', c.parks);
-                } else if (/building/.test(id)) {
-                    setPaintIfChanged(layer.id, 'fill-color', c.building);
+                if (id === 'landcover_wood' || id === 'landuse_park') {
+                    // Rimuove eventuale pattern mancante (es. "wood-pattern") così vale il colore scelto
+                    try {
+                        map.setPaintProperty(id, 'fill-pattern', null);
+                    } catch (e) {}
+                    map.setPaintProperty(id, 'fill-color', c.parks);
+                } else if (/water/.test(lowerId)) {
+                    map.setPaintProperty(id, 'fill-color', c.water);
+                } else if (/building/.test(lowerId)) {
+                    map.setPaintProperty(id, 'fill-color', c.building);
                 }
             }
+
             if (layer.type === 'fill-extrusion') {
-                setPaintIfChanged(layer.id, 'fill-extrusion-color', c.building);
+                map.setPaintProperty(id, 'fill-extrusion-color', c.building);
             }
+
             if (layer.type === 'line') {
-                if (/(rail|train|transit)/.test(id)) {
-                    setPaintIfChanged(layer.id, 'line-color', c.railway);
-                } else if (/(road|highway|street)/.test(id)) {
-                    setPaintIfChanged(layer.id, 'line-color', c.road);
+                if (/(rail|train|transit)/.test(lowerId)) {
+                    map.setPaintProperty(id, 'line-color', c.railway);
+                } else if (/(road|highway|street)/.test(lowerId)) {
+                    map.setPaintProperty(id, 'line-color', c.road);
                 }
             }
         } catch (err) {
-            console.warn('Errore colore layer:', layer.id, err);
+            console.warn('Errore colore layer:', id, err);
         }
     });
+     applyBeachesLayerColor();
 }
- 
 function removeTempSearchMarker() {
     if (tempSearchMarker) { tempSearchMarker.remove(); tempSearchMarker = null; }
 }
 
+function applyBeachesLayerColor() {
+    if (!map || !map.getStyle() || !userMapStyle || !userMapStyle.colors) return;
+
+    const beachColor = userMapStyle.colors.beaches;
+    if (!beachColor) return;
+
+    const layerId = 'beaches-custom-layer';
+    const sandFilter = [
+        'in',
+        ['downcase', ['to-string', ['coalesce', ['get', 'class'], ['get', 'subclass'], '']]],
+        ['literal', ['sand', 'beach', 'dune']]
+    ];
+
+    try {
+        if (map.getLayer(layerId)) {
+            map.setPaintProperty(layerId, 'fill-color', beachColor);
+            map.setFilter(layerId, sandFilter);
+            return;
+        }
+
+        const style = map.getStyle();
+        const vectorSourceId = Object.keys(style.sources || {}).find(srcId => {
+            const src = style.sources[srcId];
+            return src && src.type === 'vector';
+        });
+
+        if (!vectorSourceId) return;
+
+        const firstSymbolLayer = (style.layers || []).find(l => l.type === 'symbol');
+        const beforeId = firstSymbolLayer ? firstSymbolLayer.id : undefined;
+
+        map.addLayer({
+            id: layerId,
+            type: 'fill',
+            source: vectorSourceId,
+            'source-layer': 'landcover',
+            filter: sandFilter,
+            paint: {
+                'fill-color': beachColor,
+                'fill-opacity': 0.85
+            }
+        }, beforeId);
+    } catch (err) {
+        console.warn('Layer spiagge non applicato:', err);
+    }
+}
 function toSexagesimal(dec, isLongitude) {
     const absDec = Math.abs(dec);
     const deg = Math.floor(absDec);
@@ -1007,7 +1131,7 @@ if (searchInput) {
     searchInput.addEventListener("input", function () {
         const query = this.value.trim();
         clearTimeout(searchDebounceTimeout);
-        if (query.length < 3) return searchSuggestions.classList.add("hidden");
+        if (query.length < 2) return searchSuggestions.classList.add("hidden");
 
         searchDebounceTimeout = setTimeout(() => {
             const bounds = map.getBounds();
@@ -1037,7 +1161,48 @@ if (searchInput) {
                         searchSuggestions.classList.remove("hidden");
                     } else searchSuggestions.classList.add("hidden");
                 }).catch(() => searchSuggestions.classList.add("hidden"));
-        }, 300);
+        }, 180);
+    });
+
+    searchInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            const query = this.value.trim();
+            if (!query) return;
+
+            clearTimeout(searchDebounceTimeout);
+
+            if (searchSuggestions && !searchSuggestions.classList.contains("hidden")) {
+                const firstSuggestion = searchSuggestions.querySelector(".suggestion-item");
+                if (firstSuggestion) {
+                    firstSuggestion.click();
+                    return;
+                }
+            }
+
+            const bounds = map.getBounds();
+            const center = map.getCenter();
+            const lang = userProfile.language || 'it';
+            const viewbox = `${bounds.getWest()},${bounds.getSouth()},${bounds.getEast()},${bounds.getNorth()}`;
+            const url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=${encodeURIComponent(lang)}&viewbox=${encodeURIComponent(viewbox)}&bounded=0&q=${encodeURIComponent(query)}&limit=8`;
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    searchSuggestions.innerHTML = "";
+                    if (data && data.length > 0) {
+                        const sorted = data.slice().sort((a, b) => {
+                            const distA = Math.hypot(parseFloat(a.lat) - center.lat, parseFloat(a.lon) - center.lng);
+                            const distB = Math.hypot(parseFloat(b.lat) - center.lat, parseFloat(b.lon) - center.lng);
+                            return distA - distB;
+                        });
+                        selectSearchResult(sorted[0]);
+                    } else {
+                        searchSuggestions.classList.add("hidden");
+                    }
+                })
+                .catch(() => searchSuggestions.classList.add("hidden"));
+        }
     });
 }
 
@@ -1074,6 +1239,8 @@ document.addEventListener("click", (e) => {
         const mainSugg = document.getElementById("mainCitySuggestions");
         const knownSugg = document.getElementById("knownCitySuggestions");
         const visitedSugg = document.getElementById("visitedCitySuggestions");
+		const wishlistSugg = document.getElementById("wishlistCitySuggestions");
+        if (wishlistSugg) wishlistSugg.classList.add("hidden");
         if (mainSugg) mainSugg.classList.add("hidden");
         if (knownSugg) knownSugg.classList.add("hidden");
         if (visitedSugg) visitedSugg.classList.add("hidden");
@@ -1140,18 +1307,23 @@ function addCityToProfileWithPolygon(item, type) {
             } else if (type === 'visited') {
                 if (!userProfile.visitedCities) userProfile.visitedCities = [];
                 userProfile.visitedCities.push(cityObj);
+            } else if (type === 'wishlist') {
+                if (!userProfile.wishlistPlaces) userProfile.wishlistPlaces = [];
+                userProfile.wishlistPlaces.push(cityObj);
             }
             saveState(); 
-            renderProfileCityChips(); 
+            renderProfileCityChips();
+            renderKnownPlacesManageList();
+            renderWishlistManageList();
+            renderDiaryCityOptions();
             updateMacroCityMarkers(); 
             updateBoundariesAndUnexploredLayer();
+            updateWishlistMapLayer();
         }).catch(() => {});
 }
 
 function renderProfileCityChips() {
     const mainList = document.getElementById("mainCitiesList");
-    const knownList = document.getElementById("knownCitiesList");
-    const visitedList = document.getElementById("visitedCitiesList");
 
     if (mainList) {
         mainList.innerHTML = "";
@@ -1171,46 +1343,26 @@ function renderProfileCityChips() {
         });
     }
 
-    if (knownList) {
-        knownList.innerHTML = "";
-        (userProfile.knownPlaces || []).forEach((c, idx) => {
-            const chip = document.createElement("div"); 
-            chip.className = "city-chip known-chip"; 
-            chip.innerHTML = `📌 ${c.name} <span class="btn-remove-chip">✕</span>`;
-            chip.querySelector(".btn-remove-chip").addEventListener("click", () => {
-                if (isSpectating) return;
-                userProfile.knownPlaces.splice(idx, 1); 
-                saveState(); 
-                renderProfileCityChips(); 
-                updateMacroCityMarkers(); 
-                updateBoundariesAndUnexploredLayer(); 
-            });
-            knownList.appendChild(chip);
-        });
+    const knownBadge = document.getElementById("knownPlacesCountBadge");
+    if (knownBadge) {
+        knownBadge.textContent = (userProfile.knownPlaces || []).length;
     }
 
-    if (visitedList) {
-        visitedList.innerHTML = "";
-        (userProfile.visitedCities || []).forEach((c, idx) => {
-            const chip = document.createElement("div"); 
-            chip.className = "city-chip visited-chip"; 
-            chip.innerHTML = `✈️ ${c.name} <span class="btn-remove-chip">✕</span>`;
-            chip.querySelector(".btn-remove-chip").addEventListener("click", () => {
-                if (isSpectating) return;
-                userProfile.visitedCities.splice(idx, 1); 
-                saveState(); 
-                renderProfileCityChips(); 
-                updateMacroCityMarkers(); 
-                updateBoundariesAndUnexploredLayer(); 
-            });
-            visitedList.appendChild(chip);
-        });
+    const visitedBadge = document.getElementById("visitedCitiesCountBadge");
+    if (visitedBadge) {
+        visitedBadge.textContent = (userProfile.visitedCities || []).length;
+    }
+
+    const wishlistBadge = document.getElementById("wishlistCountBadge");
+    if (wishlistBadge) {
+        wishlistBadge.textContent = (userProfile.wishlistPlaces || []).length;
     }
 }
 
 setupCityAutocomplete("mainCitySearchInput", "mainCitySuggestions", 'main');
 setupCityAutocomplete("knownCitySearchInput", "knownCitySuggestions", 'known');
 setupCityAutocomplete("visitedCitySearchInput", "visitedCitySuggestions", 'visited');
+setupCityAutocomplete("wishlistCitySearchInput", "wishlistCitySuggestions", 'wishlist');
 
 function loadStyleUI() {
     const cLnd = document.getElementById('colorLand');
@@ -1238,6 +1390,8 @@ const applyStyleBtn = document.getElementById('applyStyle');
 if (applyStyleBtn) {
     applyStyleBtn.addEventListener('click', () => {
         userMapStyle.colors.land = document.getElementById('colorLand').value;
+		userMapStyle.colors.parks = document.getElementById('colorParks').value;
+        userMapStyle.colors.beaches = document.getElementById('colorBeaches').value;
         userMapStyle.colors.water = document.getElementById('colorWater').value;
         userMapStyle.colors.building = document.getElementById('colorBuilding').value;
         userMapStyle.colors.road = document.getElementById('colorRoad').value;
@@ -1266,19 +1420,20 @@ function getNeonSvgIcon(iconChar, category) {
     const catLower = (category || '').toLowerCase();
     const svgMap = {
         barber: '<svg viewBox="0 0 24 24"><path d="M9.64 7.64c.23-.5.36-1.05.36-1.64 0-2.21-1.79-4-4-4S2 3.79 2 6s1.79 4 4 4c.59 0 1.14-.13 1.64-.36L10 12l-2.36 2.36C7.14 14.13 6.59 14 6 14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4c0-.59-.13-1.14-.36-1.64L12 14l7 7h3v-1L9.64 7.64zM6 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm0 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm10-13.5l-3 3-1.41-1.41 3-3L16 2.5z"/></svg>',
-        cocktail: '<svg viewBox="0 0 24 24"><path d="M7.5 7L5.5 5h13l-2 2M11 9h2v6h-2zM12 17c-2.76 0-5 2.24-5 5h10c0-2.76-2.24-5-5-5z M19 3H5l7 8z"/></svg>',
-        gamepad: '<svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H9v2H7v-2H5v-2h2V9h2v2h2v2zm4.5 1c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5-1.5zm3-3c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>',
+        cocktail: '<svg viewBox="0 0 24 24"><path d="M18.5 2l-2.3 2.5H3v2l8 9v4.5H7v2h10v-2h-4v-4.5l8-9v-2h-2.1L20 3.3 18.5 2zM6.2 6.5h11.6l-1.6 1.8H7.8L6.2 6.5z"/></svg>',
         home: '<svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>',
+        gamepad: '<svg viewBox="0 0 24 24"><path d="M2 3v8.5c0 4.2 3.1 7.7 7.1 8.4-.1-.5-.1-1-.1-1.5V16c-2.8-.6-5-3.1-5-6V5h10v2.5c.7-.2 1.3-.4 2-.5V3H2zm4 4.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zm6 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zM6.5 11.5c.6 1.5 2 2.5 3.5 2.5.4 0 .7-.1 1-.2V12c-.3.1-.7.2-1 .2-.8 0-1.5-.3-2-.7H6.5zm4.5-2.5v7.5c0 3.6 2.9 6.5 6.5 6.5s6.5-2.9 6.5-6.5V9H11zm3.5 3.5a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zm6 0a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM14.5 18c.7-1.2 1.8-1.8 3-1.8s2.3.6 3 1.8h-6z"/></svg>',
         star: '<svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>',
-        work: '<svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0-2-.9-2-2V8c0-1.1-.9-2-2-2zM10 4h4v2h-4V4zm10 15H4V8h16v11z"/></svg>',
+        work: '<svg viewBox="0 0 24 24"><path d="M15 6V4.5A2.5 2.5 0 0 0 12.5 2h-1A2.5 2.5 0 0 0 9 4.5V6H4a2 2 0 0 0-2 2v3h20V8a2 2 0 0 0-2-2h-5zm-4-1.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5V6h-2V4.5zM2 13v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6h-8.5v2h-3v-2H2z"/></svg>',
         plane: '<svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>',
-        food: '<svg viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.21 1.79 4 4 4v9h2v-9c2.21 0 4-1.79 4-4V2h-2v7zm12-3v2h-2v3c0 1.1-.9 2-2 2h-1v7h-2v-7h-1c-1.1 0-2-.9-2-2V6h6z"/></svg>',
+        food: '<svg viewBox="0 0 24 24"><path d="M6 3h2v6h1V3h2v6h1V3h2v7.5a3.5 3.5 0 0 1-2.5 3.35V21h-3v-7.15A3.5 3.5 0 0 1 6 10.5V3zm11 0h1c1.1 0 2 .9 2 2v16h-3v-7h-1V5c0-1.1.9-2 2-2z"/></svg>',
         coffee: '<svg viewBox="0 0 24 24"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>',
         beer: '<svg viewBox="0 0 24 24"><path d="M4 5v14c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2v-2h2c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2h-2V5c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2zm12 2h2v6h-2V7z"/></svg>',
-        gym: '<svg viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 4.86 4.86 6.29 6.29 4.86 7.71 2 10.57l1.43 1.43L4.86 13.43 7 11.29 15.57 20 12 23.57 13.43 25l1.43-1.43 1.43 1.43 2.86-2.86-1.43-1.43 1.43-1.43z"/></svg>',
-        nature: '<svg viewBox="0 0 24 24"><path d="M17 12h2L12 2 5 12h2l-5 7h7v4h2v-4h7l-5-7z"/></svg>',
-        beach: '<svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 0-9 9c0 .7.1 1.3.2 2h17.6c.1-.7.2-1.3.2-2a9 9 0 0 0-9-9zm-1 11.5V21h2v-7.5h-2zM4.9 9h14.2c-.7-2.9-3.3-5-6.6-5s-5.9 2.1-6.6 5z"/></svg>',
-        culture: '<svg viewBox="0 0 24 24"><path d="M12 2L2 7h20L12 2zm-7 7h2v9H5V9zm5 0h2v9h-2V9zm5 0h2v9h-2V9zm5 0h2v9h-2V9zM2 20h20v2H2v-2z"/></svg>',
+        gym: '<svg viewBox="0 0 24 24"><path d="M3 9h2v6H3V9zm3-2h2.5v10H6V7zm3.5 3.5h5v3h-5v-3zM15.5 7H18v10h-2.5V7zM19 9h2v6h-2V9z"/></svg>',
+        nature: '<svg viewBox="0 0 24 24"><path d="M12 2L6.5 10h2.8L5 16.5h5.5V21h3v-4.5H19L14.7 10h2.8L12 2z"/></svg>',
+        beach: '<svg viewBox="0 0 24 24"><path d="M12 3c-4.5 0-8.2 2.8-9.5 6.8h8.5v7.2H9v2h6v-2h-2.5V9.8h9C20.2 5.8 16.5 3 12 3zM3 19.5c2.4 0 3.6-1.2 6-1.2s3.6 1.2 6 1.2 3.6-1.2 6-1.2v2c-2.4 0-3.6 1.2-6 1.2s-3.6-1.2-6-1.2-3.6 1.2-6 1.2v-2z"/></svg>',
+        mountain: '<svg viewBox="0 0 24 24"><path d="M14.5 6l-3.4 5.6L9.5 9 2 20h20L14.5 6zm0 4.2l2.1 3.5-1.4.8-1.4-.9-1.3.9-1.2-.8 3.2-3.5z"/></svg>',
+        culture: '<svg viewBox="0 0 24 24"><path d="M12 2.5L2.5 8v1.5h19V8L12 2.5zM5 11v7h2.5v-7H5zm5.75 0v7h2.5v-7h-2.5zm5.75 0v7H19v-7h-2.5zM2.5 19.5V21h19v-1.5h-19z"/></svg>',
         shopping: '<svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6zm0 2h12l1.5 2h-15L6 4zm-1 4h14v12H5V8zm4 2a3 3 0 0 0 6 0h2a5 5 0 0 1-10 0h2z"/></svg>',
         hotel: '<svg viewBox="0 0 24 24"><path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/></svg>',
         defaultPin: '<svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>'
@@ -1288,6 +1443,7 @@ function getNeonSvgIcon(iconChar, category) {
     if (catLower.includes('cocktail') || iconChar === '🍸') return svgMap.cocktail;
     if (catLower.includes('svago') || catLower.includes('cinema') || catLower.includes('teatro') || iconChar === '🎭') return svgMap.gamepad;
     if (catLower.includes('pub') || catLower.includes('birreria') || iconChar === '🍺') return svgMap.beer;
+    if (catLower.includes('montagna') || catLower.includes('trekking') || iconChar === '⛰️') return svgMap.mountain;
     if (catLower.includes('natura') || catLower.includes('parco') || iconChar === '🌲') return svgMap.nature;
     if (catLower.includes('spiaggia') || catLower.includes('mare') || iconChar === '🏖️') return svgMap.beach;
     if (catLower.includes('cultura') || catLower.includes('monument') || iconChar === '🏛️') return svgMap.culture;
@@ -1304,6 +1460,21 @@ function getNeonSvgIcon(iconChar, category) {
     return svgMap.defaultPin;
 }
 
+const PRESET_ICONS = new Set([
+    "⭐", "🏠", "💼", "✈️", "🍽️", "☕", "🍸", "💈",
+    "🍺", "🌲", "🏖️", "⛰️", "🧳", "🏛️", "🛍️", "🏋️", "🎭"
+]);
+
+function isPresetPinIcon(item) {
+    if (!item) return false;
+    if (PRESET_ICONS.has(item.icon)) return true;
+    const cat = (item.category || "").toLowerCase();
+    return [
+        "preferito", "casa", "lavoro", "aeroporto", "ristorante",
+        "caffè", "cocktail", "barbiere", "pub", "natura", "spiaggia",
+        "montagna", "viaggio", "cultura", "shopping", "sport", "svago"
+    ].some(k => cat.includes(k));
+}
 function createMarkerElement(item) {
     const el = document.createElement('div');
     el.className = 'custom-pin-wrapper';
@@ -1311,8 +1482,13 @@ function createMarkerElement(item) {
     if (userMapStyle.iconStyle === 'neon') {
         const svgCode = getNeonSvgIcon(item.icon, item.category);
         el.innerHTML = `<div class="pin-neon"><div class="svg-icon">${svgCode}</div></div>`;
-    } else if (userMapStyle.iconStyle === 'vintage') {
-        el.innerHTML = `<div class="pin-vintage"><span>${item.icon}</span></div>`;
+    } else if (userMapStyle.iconStyle === 'minimal') {
+        if (isPresetPinIcon(item)) {
+            const svgCode = getNeonSvgIcon(item.icon, item.category);
+            el.innerHTML = `<div class="pin-minimal"><div class="svg-icon">${svgCode}</div></div>`;
+        } else {
+            el.innerHTML = `<div class="pin-minimal"><span class="minimal-emoji">${item.icon}</span></div>`;
+        }
     } else if (userMapStyle.iconStyle === 'arcade') {
         el.innerHTML = `<div class="pin-arcade"><span>${item.icon}</span></div>`;
     } else {
@@ -1322,19 +1498,25 @@ function createMarkerElement(item) {
 }
 
 function renderMarkers() {
-    activeMarkers.forEach(m => m.remove()); 
+    activeMarkers.forEach(m => m.remove());
     activeMarkers = [];
     const geojsonFeatures = [];
+    const filteredItems = [];
 
-    Object.keys(places).forEach(id => {
+    Object.keys(places || {}).forEach(id => {
         const item = places[id];
+        if (!item || typeof item.lat !== 'number' || typeof item.lng !== 'number') return;
+
         if (activeFilterCategory !== "ALL") {
+            const cat = (item.category || "").toLowerCase();
             if (activeFilterCategory === "✈️") {
-                if (item.icon !== "✈️" && !item.category.toLowerCase().includes("aeroporto") && !item.category.toLowerCase().includes("viaggio")) return;
-            } else if (!item.category.includes(activeFilterCategory) && item.icon !== activeFilterCategory) {
+                if (item.icon !== "✈️" && !cat.includes("aeroporto") && !cat.includes("viaggio")) return;
+            } else if (!item.category || (!item.category.includes(activeFilterCategory) && item.icon !== activeFilterCategory)) {
                 return;
             }
         }
+
+        filteredItems.push({ id, item });
         geojsonFeatures.push({
             type: 'Feature',
             properties: { id: id, ...item },
@@ -1345,19 +1527,21 @@ function renderMarkers() {
     const source = map.getSource('places-clustered-source');
     if (source) {
         source.setData({ type: 'FeatureCollection', features: geojsonFeatures });
-        const unclusteredFeatures = map.querySourceFeatures('places-clustered-source', { filter: ['!', ['has', 'point_count']] });
-        const seenIds = new Set();
-        unclusteredFeatures.forEach(feature => {
-            const item = feature.properties;
-            const id = item.id;
-            if (!seenIds.has(id) && places[id]) {
-                seenIds.add(id);
-                const el = createMarkerElement(places[id]);
-                el.addEventListener('click', (e) => { e.stopPropagation(); removeTempSearchMarker(); openPlace(id); });
-                activeMarkers.push(new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([places[id].lng, places[id].lat]).addTo(map));
-            }
-        });
     }
+
+    filteredItems.forEach(({ id, item }) => {
+        const el = createMarkerElement(item);
+        el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            removeTempSearchMarker();
+            openPlace(id);
+        });
+        activeMarkers.push(
+            new maplibregl.Marker({ element: el, anchor: 'bottom' })
+                .setLngLat([item.lng, item.lat])
+                .addTo(map)
+        );
+    });
 }
 
 function loadProfileUI() {
@@ -1811,6 +1995,7 @@ if (gpsButton) {
             const lng = pos.coords.longitude, lat = pos.coords.latitude;
             removeTempSearchMarker();
             map.flyTo({ center: [lng, lat], zoom: 16, pitch: 0 });
+			updateGpsBanner(pos.coords.latitude, pos.coords.longitude);
             if (gpsMarker) gpsMarker.remove();
             const el = document.createElement('div'); el.className = 'gps-marker-dot';
             gpsMarker = new maplibregl.Marker({ element: el }).setLngLat([lng, lat]).addTo(map);
@@ -1994,7 +2179,7 @@ if (exportJsonBtn) {
         exportProfile.avatar = "";
 
         // Semplifichiamo i GeoJSON per mantenere le forme reali ma pesare pochi KB
-        ["mainCities", "knownPlaces", "visitedCities"].forEach(key => {
+        ["mainCities", "knownPlaces", "visitedCities", "wishlistPlaces"].forEach(key => {
             if (Array.isArray(exportProfile[key])) {
                 exportProfile[key].forEach(city => {
                     if (city.geojson && city.geojson.coordinates) {
@@ -2098,7 +2283,7 @@ function showJsonExportModal(jsonData) {
 }
 
 function rebuildCityGeojson(profile) {
-    ['mainCities', 'knownPlaces', 'visitedCities'].forEach(key => {
+    ['mainCities', 'knownPlaces', 'visitedCities', 'wishlistPlaces'].forEach(key => {
         if (profile[key]) {
             profile[key].forEach(city => {
                 if (!city.geojson && city.boundingbox && city.boundingbox.length === 4) {
@@ -2141,10 +2326,11 @@ async function processImportedJsonString(rawString) {
         userProfile.mainCities = importedData.userProfile.mainCities || [];
         userProfile.knownPlaces = importedData.userProfile.knownPlaces || [];
         userProfile.visitedCities = importedData.userProfile.visitedCities || [];
+        userProfile.wishlistPlaces = importedData.userProfile.wishlistPlaces || [];
         
         places = importedData.places || {};
 
-        ['mainCities', 'knownPlaces', 'visitedCities'].forEach(key => {
+        ['mainCities', 'knownPlaces', 'visitedCities', 'wishlistPlaces'].forEach(key => {
             if (Array.isArray(userProfile[key])) {
                 userProfile[key].forEach(city => {
                     if (!city.geojson && city.boundingbox && city.boundingbox.length === 4) {
@@ -2169,6 +2355,7 @@ async function processImportedJsonString(rawString) {
         renderMarkers();
         updateMacroCityMarkers();
         updateBoundariesAndUnexploredLayer();
+        updateWishlistMapLayer();
         applyLanguageTranslations();
         loadProfileUI();
         loadSettingsUI();
@@ -2298,11 +2485,10 @@ const diaryPinsContainer = document.getElementById("diaryPinsContainer");
 
 if (openDiaryBtn && diaryModal) {
     openDiaryBtn.addEventListener("click", () => {
+        playSound('page');
         renderDiaryCityOptions();
-        const lang = userProfile.language || 'it';
-        const dict = translations[lang] || translations.it;
         if (diaryPinsContainer) {
-            diaryPinsContainer.innerHTML = `<p style="text-align: center; color: #64748b; font-size: 0.85rem; padding: 20px;">${dict.diaryNoPins}</p>`;
+            diaryPinsContainer.innerHTML = "";
         }
         diaryModal.classList.add("open");
     });
@@ -2330,8 +2516,7 @@ function renderDiaryCityOptions() {
     const dict = translations[lang] || translations.it;
 
     diaryHeaderBox.innerHTML = `
-        <label style="display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px;">${dict.diarySelectCityLabel}</label>
-        <div id="diaryCitiesManageList" style="display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; margin-bottom: 12px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 8px;"></div>
+        <div id="diaryCitiesManageList" style="display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow-y: auto; margin-bottom: 12px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 8px;"></div>
     `;
     
     const manageList = document.getElementById("diaryCitiesManageList");
@@ -2366,22 +2551,24 @@ function renderDiaryCityOptions() {
             if (confirm(`Rimuovere "${c.name}"?`)) {
                 userProfile.visitedCities.splice(idx, 1);
                 saveState();
+                renderProfileCityChips();
                 updateMacroCityMarkers();
                 updateBoundariesAndUnexploredLayer();
                 renderDiaryCityOptions();
                 if (diaryPinsContainer) {
-                    diaryPinsContainer.innerHTML = `<p style="text-align: center; color: #64748b; font-size: 0.85rem; padding: 20px;">${dict.diaryNoPins}</p>`;
+                    diaryPinsContainer.innerHTML = "";
                 }
             }
         });
-
+         
         manageList.appendChild(item);
     });
 }
 
 function loadDiaryPinsForCity(city) {
     if (!city || !diaryPinsContainer) return;
-    diaryPinsContainer.innerHTML = "";
+    playSound('page');
+	diaryPinsContainer.innerHTML = "";
     let matchedPins = [];
     const lang = userProfile.language || 'it';
     const dict = translations[lang] || translations.it;
@@ -2430,6 +2617,251 @@ function loadDiaryPinsForCity(city) {
             diaryPinsContainer.appendChild(card);
         });
     }
+}
+
+const openKnownPlacesBtn = document.getElementById("openKnownPlacesBtn");
+const knownPlacesModal = document.getElementById("knownPlacesModal");
+const closeKnownPlacesBtn = document.getElementById("closeKnownPlacesBtn");
+
+if (openKnownPlacesBtn && knownPlacesModal) {
+    openKnownPlacesBtn.addEventListener("click", () => {
+        renderKnownPlacesManageList();
+        knownPlacesModal.classList.add("open");
+    });
+}
+
+if (closeKnownPlacesBtn && knownPlacesModal) {
+    closeKnownPlacesBtn.addEventListener("click", () => {
+        knownPlacesModal.classList.remove("open");
+    });
+}
+
+if (knownPlacesModal) {
+    knownPlacesModal.addEventListener("click", (e) => {
+        if (e.target === knownPlacesModal) {
+            knownPlacesModal.classList.remove("open");
+        }
+    });
+}
+
+function renderKnownPlacesManageList() {
+    const listEl = document.getElementById("knownPlacesManageList");
+    if (!listEl) return;
+
+    const lang = userProfile.language || 'it';
+    const dict = translations[lang] || translations.it;
+    const known = userProfile.knownPlaces || [];
+
+    listEl.innerHTML = "";
+
+    if (known.length === 0) {
+        listEl.innerHTML = `<span style="font-size: 0.8rem; color: #64748b;">${dict.knownNoPlaces}</span>`;
+        return;
+    }
+
+    known.forEach((c, idx) => {
+        const item = document.createElement("div");
+        item.style.cssText = "display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: rgba(255, 255, 255, 0.05); border-radius: 6px; font-size: 0.85rem;";
+
+        item.innerHTML = `
+            <span style="color: #fbbf24; cursor: pointer; font-weight: 500;">📌 ${c.name}</span>
+            <button class="btn-remove-known-place" style="background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 4px; padding: 2px 8px; font-size: 0.72rem; cursor: pointer;">${dict.diaryBtnRemove}</button>
+        `;
+
+        item.querySelector("span").addEventListener("click", () => {
+            knownPlacesModal.classList.remove("open");
+            const profModal = document.getElementById("profileModal");
+            if (profModal) profModal.classList.remove("open");
+            map.flyTo({ center: [c.lng, c.lat], zoom: 12, speed: 1.2 });
+        });
+
+        item.querySelector(".btn-remove-known-place").addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (isSpectating) return;
+            if (confirm(`Rimuovere "${c.name}"?`)) {
+                userProfile.knownPlaces.splice(idx, 1);
+                saveState();
+                renderProfileCityChips();
+                renderKnownPlacesManageList();
+                updateMacroCityMarkers();
+                updateBoundariesAndUnexploredLayer();
+            }
+        });
+
+        listEl.appendChild(item);
+    });
+}
+
+let wishlistTargetMarkers = [];
+let activeWishlistPopup = null;
+
+function updateWishlistMapLayer() {
+    wishlistTargetMarkers.forEach(m => m.remove());
+    wishlistTargetMarkers = [];
+
+    if (activeWishlistPopup) {
+        activeWishlistPopup.remove();
+        activeWishlistPopup = null;
+    }
+
+    if (!map || !map.getStyle) return;
+
+    const wishlist = userProfile.wishlistPlaces || [];
+    const boundaryFeatures = [];
+
+    wishlist.forEach(place => {
+        if (typeof place.lng === "number" && typeof place.lat === "number" && !isNaN(place.lng) && !isNaN(place.lat)) {
+            const el = document.createElement('div');
+            el.className = 'wishlist-target-marker';
+            el.style.cssText = 'width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 20px; background: rgba(15, 23, 42, 0.85); border: 2px solid #ffffff; border-radius: 50%; box-shadow: 0 3px 10px rgba(0,0,0,0.6); cursor: pointer; user-select: none;';
+            el.innerHTML = '🎯';
+            el.title = place.name || '';
+
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+
+                const lang = (typeof userProfile !== 'undefined' && userProfile.language) || 'it';
+                const dict = (typeof translations !== 'undefined' && (translations[lang] || translations.it)) || {};
+                const tagText = dict.wishlistTag || (lang === 'en' ? 'to visit' : 'da visitare');
+                const placeLabel = place.name || (lang === 'en' ? 'Place' : 'Luogo');
+
+                if (activeWishlistPopup) {
+                    activeWishlistPopup.remove();
+                    activeWishlistPopup = null;
+                }
+
+                map.flyTo({ center: [place.lng, place.lat], zoom: 12, speed: 1.2 });
+
+                activeWishlistPopup = new maplibregl.Popup({
+                    closeButton: false,
+                    closeOnClick: true,
+                    offset: 18,
+                    className: 'wishlist-blue-popup'
+                })
+                    .setLngLat([place.lng, place.lat])
+                    .setHTML(
+                        `<div style="font-size:12.5px;line-height:1.35;padding:2px 6px;">` +
+                        `<strong>${placeLabel}</strong> <span style="opacity:0.88;">(${tagText})</span>` +
+                        `</div>`
+                    )
+                    .addTo(map);
+            });
+
+            wishlistTargetMarkers.push(
+                new maplibregl.Marker({ element: el })
+                    .setLngLat([place.lng, place.lat])
+                    .addTo(map)
+            );
+        }
+
+        const poly = place.geojson;
+        if (poly && ['Polygon', 'MultiPolygon'].includes(poly.type)) {
+            boundaryFeatures.push({
+                type: 'Feature',
+                geometry: poly,
+                properties: { name: place.name || 'Obiettivo' }
+            });
+        }
+    });
+
+    if (!map.getSource('wishlist-boundaries-src')) {
+        try {
+            map.addSource('wishlist-boundaries-src', {
+                type: 'geojson',
+                data: { type: 'FeatureCollection', features: boundaryFeatures }
+            });
+            map.addLayer({
+                id: 'wishlist-boundaries-layer',
+                type: 'line',
+                source: 'wishlist-boundaries-src',
+                paint: {
+                    'line-color': '#ffffff',
+                    'line-width': 2.5,
+                    'line-dasharray': [2, 2]
+                }
+            });
+        } catch (e) {}
+    } else {
+        const src = map.getSource('wishlist-boundaries-src');
+        if (src) {
+            src.setData({
+                type: 'FeatureCollection',
+                features: boundaryFeatures
+            });
+        }
+    }
+}
+
+const openWishlistBtn = document.getElementById("openWishlistBtn");
+const wishlistModal = document.getElementById("wishlistModal");
+const closeWishlistBtn = document.getElementById("closeWishlistBtn");
+
+if (openWishlistBtn && wishlistModal) {
+    openWishlistBtn.addEventListener("click", () => {
+        renderWishlistManageList();
+        wishlistModal.classList.add("open");
+    });
+}
+
+if (closeWishlistBtn && wishlistModal) {
+    closeWishlistBtn.addEventListener("click", () => {
+        wishlistModal.classList.remove("open");
+    });
+}
+
+if (wishlistModal) {
+    wishlistModal.addEventListener("click", (e) => {
+        if (e.target === wishlistModal) {
+            wishlistModal.classList.remove("open");
+        }
+    });
+}
+
+function renderWishlistManageList() {
+    const listEl = document.getElementById("wishlistManageList");
+    if (!listEl) return;
+
+    const lang = userProfile.language || 'it';
+    const dict = translations[lang] || translations.it;
+    const wishlist = userProfile.wishlistPlaces || [];
+
+    listEl.innerHTML = "";
+
+    if (wishlist.length === 0) {
+        listEl.innerHTML = `<span style="font-size: 0.8rem; color: #64748b;">${dict.wishlistNoPlaces}</span>`;
+        return;
+    }
+
+    wishlist.forEach((c, idx) => {
+        const item = document.createElement("div");
+        item.style.cssText = "display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: rgba(255, 255, 255, 0.05); border-radius: 6px; font-size: 0.85rem;";
+
+        item.innerHTML = `
+            <span style="color: #f8fafc; cursor: pointer; font-weight: 500;">🎯 ${c.name}</span>
+            <button class="btn-remove-wishlist-place" style="background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 4px; padding: 2px 8px; font-size: 0.72rem; cursor: pointer;">${dict.diaryBtnRemove}</button>
+        `;
+
+        item.querySelector("span").addEventListener("click", () => {
+            wishlistModal.classList.remove("open");
+            const profModal = document.getElementById("profileModal");
+            if (profModal) profModal.classList.remove("open");
+            map.flyTo({ center: [c.lng, c.lat], zoom: 10, speed: 1.2 });
+        });
+
+        item.querySelector(".btn-remove-wishlist-place").addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (isSpectating) return;
+            if (confirm(`Rimuovere "${c.name}"?`)) {
+                userProfile.wishlistPlaces.splice(idx, 1);
+                saveState();
+                renderProfileCityChips();
+                renderWishlistManageList();
+                updateWishlistMapLayer();
+            }
+        });
+
+        listEl.appendChild(item);
+    });
 }
 
 function isPointInsideGeojson(point, geojson) {
@@ -2506,3 +2938,146 @@ function showFirstLaunchWelcomeIfNeeded() {
 async function avviaAdMob() {}
 async function mostraBanner() {}
 async function nascondiBanner() {}
+
+let lastGpsCoords = null; // { lng, lat }
+
+function getDistanceMeters(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c;
+}
+
+function formatStraightLineDistance(meters) {
+    if (meters < 1000) {
+        return `${Math.round(meters)} m`;
+    }
+    return `${(meters / 1000).toFixed(1).replace('.', ',')} km`;
+}
+
+function findNearestPin(lat, lng, pinsList = []) {
+    if (!Array.isArray(pinsList) || pinsList.length === 0) return null;
+
+    let nearest = null;
+    let minDist = Infinity;
+
+    for (const pin of pinsList) {
+        const pLat = pin.lat ?? (pin.coords && pin.coords[1]);
+        const pLng = pin.lng ?? (pin.coords && pin.coords[0]);
+        if (typeof pLat !== 'number' || typeof pLng !== 'number') continue;
+
+        const dist = getDistanceMeters(lat, lng, pLat, pLng);
+        if (dist < minDist) {
+            minDist = dist;
+            nearest = { pin, distanceMeters: dist };
+        }
+    }
+
+    return nearest;
+}
+
+function updateGpsBanner(lat, lng) {
+    lastGpsCoords = { lat, lng };
+
+    const banner = document.getElementById('gpsInfoBanner');
+    const nearestBox = document.getElementById('gpsNearestPinBox');
+    const nearestText = document.getElementById('gpsNearestPinText');
+    const createPinBtn = document.getElementById('gpsCreatePinBtn');
+    if (!banner || !nearestBox || !nearestText) return;
+
+    const lang = (typeof userProfile !== 'undefined' && userProfile.language) || 'it';
+    const dict = (typeof translations !== 'undefined' && (translations[lang] || translations.it)) || {};
+
+    if (createPinBtn && dict.gpsCreatePinBtn) {
+        createPinBtn.textContent = dict.gpsCreatePinBtn;
+    }
+
+    const rawPins = typeof places !== 'undefined' ? places : (typeof pins !== 'undefined' ? pins : []);
+    const currentPins = Array.isArray(rawPins) ? rawPins : Object.values(rawPins || {});
+    const nearest = findNearestPin(lat, lng, currentPins);
+
+    if (nearest) {
+        const icon = nearest.pin.icon || nearest.pin.emoji || '📍';
+        const name = nearest.pin.name || nearest.pin.title || (lang === 'en' ? 'Unnamed pin' : 'Pin senza nome');
+        const distLabel = formatStraightLineDistance(nearest.distanceMeters);
+        const prefix = dict.gpsNearestPin || (lang === 'en' ? '📏 Nearest (as the crow flies):' : "📏 Più vicino (in linea d'aria):");
+        nearestText.innerHTML = `${prefix} <strong>${icon} ${name}</strong> — <strong>${distLabel}</strong>`;
+        nearestBox.classList.remove('no-click');
+        nearestBox.onclick = () => {
+            const pLat = nearest.pin.lat ?? nearest.pin.coords[1];
+            const pLng = nearest.pin.lng ?? nearest.pin.coords[0];
+            map.flyTo({ center: [pLng, pLat], zoom: Math.max(map.getZoom(), 15) });
+            if (typeof openPlaceSheet === 'function') {
+                openPlaceSheet(nearest.pin);
+            }
+        };
+    } else {
+        nearestText.textContent = dict.gpsNoSavedPins || (lang === 'en' ? '📏 No saved pins to compare distance with.' : '📏 Nessun pin salvato con cui confrontare la distanza.');
+        nearestBox.classList.add('no-click');
+        nearestBox.onclick = null;
+    }
+
+    banner.classList.remove('hidden');
+}
+
+function initGpsContextualFeature() {
+    const closeBtn = document.getElementById('closeGpsBannerBtn');
+    const createPinBtn = document.getElementById('gpsCreatePinBtn');
+    const banner = document.getElementById('gpsInfoBanner');
+
+    if (closeBtn && banner) {
+        closeBtn.addEventListener('click', () => {
+            banner.classList.add('hidden');
+        });
+    }
+
+  if (createPinBtn) {
+        createPinBtn.addEventListener('click', () => {
+            if (!lastGpsCoords) return;
+            const { lng, lat } = lastGpsCoords;
+
+            if (typeof openNewPinAtCoords === 'function') {
+                openNewPinAtCoords(lng, lat);
+                return;
+            }
+
+            pendingCoords = { lng, lat };
+            isEditingPlace = false;
+
+            const lang = (typeof userProfile !== 'undefined' && userProfile.language) || 'it';
+            const dict = (typeof translations !== 'undefined' && (translations[lang] || translations.it)) || {};
+
+            const titleEl = document.getElementById('modalTitle');
+            if (titleEl && dict.newPinTitle) titleEl.textContent = dict.newPinTitle;
+
+            const placeInp = document.getElementById('placeInput');
+            const emojiInp = document.getElementById('customEmojiInput');
+            const tagsInp = document.getElementById('tagsInput');
+            const noteInp = document.getElementById('noteInput');
+            const dateInp = document.getElementById('pinDateInput');
+
+            if (placeInp) placeInp.value = '';
+            if (emojiInp) emojiInp.value = '';
+            if (tagsInp) tagsInp.value = '';
+            if (noteInp) noteInp.value = '';
+            if (dateInp) dateInp.value = '';
+
+            if (typeof removePhotoBtn !== 'undefined' && removePhotoBtn) {
+                removePhotoBtn.click();
+            }
+
+            const addModal = document.getElementById('addModal');
+            if (addModal) {
+                addModal.classList.add('open');
+            }
+        });
+    }
+}
+
+initGpsContextualFeature();
