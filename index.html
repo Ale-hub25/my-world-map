@@ -13,11 +13,27 @@
 
     <!-- Mappa Principale -->
     <div id="map"></div>
+	
+	<!-- Box Contestuale Posizione GPS -->
+    <div id="gpsInfoBanner" class="gps-info-banner hidden">
+        <div class="gps-banner-top">
+            <span class="gps-banner-title">🎯 Posizione GPS attiva</span>
+            <button id="closeGpsBannerBtn" type="button" class="gps-banner-close" aria-label="Chiudi">✕</button>
+        </div>
+
+        <div id="gpsNearestPinBox" class="gps-nearest-box">
+            <span id="gpsNearestPinText">Calcolo pin più vicino...</span>
+        </div>
+
+        <div class="gps-banner-actions">
+            <button id="gpsCreatePinBtn" type="button" class="btn-primary gps-create-btn">+ Segna questo punto</button>
+        </div>
+    </div>
 
     <!-- Gruppo Ricerca & Filtro a Tendina Compact -->
     <div class="search-filters-wrapper">
-        <div class="search-container">
-            <input type="text" id="searchInput" placeholder="🔍 Cerca città o luogo..." autocomplete="off">
+       <div class="search-container">
+            <input type="text" id="searchInput" enterkeyhint="search" placeholder="🔍 Cerca città o luogo..." autocomplete="off">
             <div id="searchSuggestions" class="suggestions-box hidden"></div>
         </div>
 
@@ -191,8 +207,11 @@
                     <h3 data-i18n="helpSec3Title">✈️ Voli Animati tra Aeroporti</h3>
                     <p data-i18n="helpSec3Text">Quando selezioni la categoria Aeroporto per un pin, apri la sua scheda per scegliere un altro aeroporto memorizzato e spiccare il volo.</p>
                 </div>
+                <div class="help-section" style="margin-top: 10px;">
+                    <h3 data-i18n="helpSec4Title">🎯 Posti / Città da Visitare</h3>
+                    <p data-i18n="helpSec4Text">Dal Profilo puoi salvare luoghi, città o paesi che vorresti visitare. Restano visibili sulla mappa con un bordo tratteggiato bianco e un bersaglio fisso, ma non consentono di inserire pin finché non li aggiungi tra i luoghi conosciuti o visitati.</p>
+                </div>
             </div>
-
             <div class="modal-actions" style="margin-top: 15px;">
                 <button id="saveSettingsBtn" type="button" class="btn-primary" data-i18n="btnSaveSettings">Salva e Chiudi</button>
             </div>
@@ -208,7 +227,7 @@
             <select id="iconStyleSelect">
                 <option value="classico">Classico (Modern Pin 3D)</option>
                 <option value="neon">Neon (Glow & Glass)</option>
-                <option value="vintage">Vintage (Retrò / Pergamena)</option>
+                <option value="minimal">Minimal (B&W)</option>
                 <option value="arcade">🕹️ Arcade Retro (Pixel 8-bit)</option>
             </select>
 
@@ -219,6 +238,8 @@
             <div class="color-picker-grid">
                 <div><label data-i18n="colLand">🌍 Terra / Sfondo</label><input type="color" id="colorLand" value="#0f172a"></div>
                 <div><label data-i18n="colWater">💧 Acqua</label><input type="color" id="colorWater" value="#1e3a8a"></div>
+                <div><label data-i18n="colParks">🌲 Parchi & Boschi</label><input type="color" id="colorParks" value="#14532d"></div>
+                <div><label data-i18n="colBeaches">🏖️ Spiagge & Sabbia</label><input type="color" id="colorBeaches" value="#d97706"></div>
                 <div><label data-i18n="colBuilding">🏢 Edifici</label><input type="color" id="colorBuilding" value="#1e293b"></div>
                 <div><label data-i18n="colRoad">🛣️ Strade</label><input type="color" id="colorRoad" value="#334155"></div>
                 <div><label data-i18n="colRailway">🚆 Ferrovie</label><input type="color" id="colorRailway" value="#64748b"></div>
@@ -251,9 +272,6 @@
                 <p style="font-size: 0.8rem; margin: 0; pointer-events: none;" data-i18n="avatarUploadText">Clicca qui per caricare l'immagine</p>
                 <input type="file" id="profileAvatarFileInput" accept="image/*" class="file-input-hidden">
             </div>
-
-            <hr class="modal-divider">
-            <h3 data-i18n="lblKnownPlaces">Luoghi Conosciuti</h3>
             
             <!-- Sezione 1: Città Principali / Casa -->
             <label data-i18n="lblMainCities">🏠 Città Principali (Max 2)</label>
@@ -263,28 +281,31 @@
             </div>
             <div id="mainCitiesList" class="city-chips-container"></div>
 
-            <!-- Sezione 2: Luoghi Conosciuti -->
-            <label style="margin-top: 10px;" data-i18n="lblKnownSection">📌 Luoghi Conosciuti</label>
-            <div class="city-search-box">
-                <input type="text" id="knownCitySearchInput" placeholder="Aggiungi luogo conosciuto..." autocomplete="off">
-                <div id="knownCitySuggestions" class="suggestions-box hidden"></div>
+            <!-- Pulsante apertura Luoghi Conosciuti (Modale dedicato L1) -->
+            <div style="margin-top: 10px;">
+                <button id="openKnownPlacesBtn" type="button" class="btn-secondary" style="width: 100%; display: flex; justify-content: space-between; align-items: center; background: rgba(245, 158, 11, 0.12); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3);">
+                    <span data-i18n="lblKnownSection">📌 Luoghi Conosciuti</span>
+                    <span id="knownPlacesCountBadge" style="background: rgba(245, 158, 11, 0.25); padding: 2px 8px; border-radius: 12px; font-size: 0.78rem;">0</span>
+                </button>
             </div>
-            <div id="knownCitiesList" class="city-chips-container"></div>
 
-            <!-- Sezione 3: Città Visitate & Diario -->
-            <label style="margin-top: 10px;" data-i18n="lblVisitedCities">✈️ Città Visitate & Diario</label>
-            <div class="city-search-box">
-                <input type="text" id="visitedCitySearchInput" placeholder="Aggiungi città visitata..." autocomplete="off">
-                <div id="visitedCitySuggestions" class="suggestions-box hidden"></div>
+            <!-- Pulsante apertura Posti / Città da Visitare -->
+            <div style="margin-top: 10px;">
+                <button id="openWishlistBtn" type="button" class="btn-secondary" style="width: 100%; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.08); color: #f8fafc; border-color: rgba(255, 255, 255, 0.25);">
+                    <span data-i18n="lblWishlistSection">🎯 Posti / Città da Visitare</span>
+                    <span id="wishlistCountBadge" style="background: rgba(255, 255, 255, 0.18); padding: 2px 8px; border-radius: 12px; font-size: 0.78rem;">0</span>
+                </button>
             </div>
-            <div id="visitedCitiesList" class="city-chips-container"></div>
 
-            <!-- Contenitore Statistiche Avanzate -->
+            <div class="profile-actions" style="margin-top: 10px; display: flex; gap: 8px;">
+                <button id="openDiaryBtn" type="button" class="btn-secondary" style="flex: 1; display: flex; justify-content: space-between; align-items: center; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3);">
+                    <span data-i18n="openDiary">📖 Luoghi Visitati e Diario di Viaggio</span>
+                    <span id="visitedCitiesCountBadge" style="background: rgba(56, 189, 248, 0.25); padding: 2px 8px; border-radius: 12px; font-size: 0.78rem;">0</span>
+                </button>
+            </div>
+
+            <!-- Contenitore Statistiche Avanzate (spostato sotto) -->
             <div id="advancedStatsContainer"></div>
-
-            <div class="profile-actions" style="margin-top: 15px; display: flex; gap: 8px;">
-                <button id="openDiaryBtn" class="btn-secondary" style="flex: 1; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3);" data-i18n="openDiary">📖 Apri Diario di Viaggio</button>
-            </div>
 
             <div class="modal-actions">
                 <button id="saveProfileAvatar" class="btn-primary" data-i18n="btnSaveProfile">Salva Profilo</button>
@@ -306,12 +327,55 @@
                 </select>
             </div>
 
+            <div class="city-search-box" style="margin-bottom: 12px;">
+                <input type="text" id="visitedCitySearchInput" placeholder="Aggiungi città visitata..." autocomplete="off">
+                <div id="visitedCitySuggestions" class="suggestions-box hidden"></div>
+            </div>
+
             <div id="diaryPinsContainer" style="max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
                 <p data-i18n="diaryNoPins" style="text-align: center; color: #64748b; font-size: 0.85rem; padding: 20px;">Nessuna città selezionata o nessun pin trovato.</p>
             </div>
 
             <div class="modal-actions" style="margin-top: 15px;">
                 <button id="closeDiaryBtn" class="btn-secondary" data-i18n="closeDiary">Chiudi Diario</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Luoghi Conosciuti -->
+    <div id="knownPlacesModal" class="modal">
+        <div class="modal-content" style="width: 500px; max-width: 95vw;">
+            <h2 data-i18n="lblKnownSection">📌 Luoghi Conosciuti</h2>
+            <p data-i18n="knownPlacesSubtitle" style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 10px;">Aggiungi o rimuovi i luoghi conosciuti per sbloccare le aree sulla mappa.</p>
+
+            <div class="city-search-box" style="margin-bottom: 12px;">
+                <input type="text" id="knownCitySearchInput" placeholder="Aggiungi luogo conosciuto..." autocomplete="off">
+                <div id="knownCitySuggestions" class="suggestions-box hidden"></div>
+            </div>
+
+            <div id="knownPlacesManageList" style="min-height: 180px; max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 8px;"></div>
+
+            <div class="modal-actions" style="margin-top: 15px;">
+                <button id="closeKnownPlacesBtn" type="button" class="btn-secondary" data-i18n="btnClose">Chiudi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Posti / Città da Visitare -->
+    <div id="wishlistModal" class="modal">
+        <div class="modal-content" style="width: 500px; max-width: 95vw;">
+            <h2 data-i18n="lblWishlistSection">🎯 Posti / Città da Visitare</h2>
+            <p data-i18n="wishlistSubtitle" style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 10px;">Aggiungi città, paesi o luoghi che vorresti visitare per fissare un obiettivo sulla mappa.</p>
+
+            <div class="city-search-box" style="margin-bottom: 12px;">
+                <input type="text" id="wishlistCitySearchInput" placeholder="Aggiungi posto o città da visitare..." autocomplete="off">
+                <div id="wishlistCitySuggestions" class="suggestions-box hidden"></div>
+            </div>
+
+            <div id="wishlistManageList" style="min-height: 180px; max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 8px;"></div>
+
+            <div class="modal-actions" style="margin-top: 15px;">
+                <button id="closeWishlistBtn" type="button" class="btn-secondary" data-i18n="btnClose">Chiudi</button>
             </div>
         </div>
     </div>
