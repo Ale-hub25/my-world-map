@@ -7,13 +7,15 @@
   <meta name="description" content="Crea la tua mappa personalizzata con colori, stili di icone, pin dei luoghi preferiti, foto e note. Disponibile su Android e via web." />
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #eef3f8;
       --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --border: #e2e8f0;
+      --surface-tint: #f4f8fc;
+      --text: #0b192c;
+      --muted: #425873;
+      --navy: #0f294a;
+      --navy-hover: #183b69;
+      --accent: #1d4ed8;
+      --border: #d5e0ec;
     }
 
     * {
@@ -37,19 +39,33 @@
 
     /* Hero */
     .hero {
+      background: linear-gradient(180deg, #e2ecf6 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
       text-align: center;
-      padding: 64px 0 48px;
+      padding: 56px 0 48px;
+    }
+
+    .logo {
+      width: 84px;
+      height: 84px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 2px solid var(--surface);
+      box-shadow: 0 8px 24px rgba(15, 41, 74, 0.14);
+      margin: 0 auto 18px;
+      display: block;
     }
 
     .hero h1 {
       font-size: 2.5rem;
       line-height: 1.15;
       letter-spacing: -0.025em;
-      margin-bottom: 16px;
+      color: var(--navy);
+      margin-bottom: 14px;
     }
 
     .hero p {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--muted);
       max-width: 600px;
       margin: 0 auto 28px;
@@ -69,25 +85,27 @@
       font-weight: 600;
       text-decoration: none;
       font-size: 1rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .btn-primary {
-      background: var(--accent);
+      background: var(--navy);
       color: #ffffff;
     }
 
     .btn-primary:hover {
-      background: var(--accent-hover);
+      background: var(--navy-hover);
     }
 
     .btn-secondary {
       background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
+      color: var(--navy);
+      border: 1px solid #b8c9dc;
     }
 
     .btn-secondary:hover {
-      background: #f1f5f9;
+      background: var(--surface-tint);
+      border-color: var(--navy);
     }
 
     /* Sezioni */
@@ -98,6 +116,7 @@
     .section-title {
       font-size: 1.6rem;
       letter-spacing: -0.015em;
+      color: var(--navy);
       margin-bottom: 20px;
       text-align: center;
     }
@@ -110,8 +129,8 @@
     }
 
     .shot-box {
-      background: var(--surface);
-      border: 1px dashed #cbd5e1;
+      background: var(--surface-tint);
+      border: 1px dashed #9fb5ce;
       border-radius: 12px;
       padding: 36px 20px;
       text-align: center;
@@ -129,12 +148,14 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
       border-radius: 12px;
       padding: 22px;
     }
 
     .card h3 {
       font-size: 1.1rem;
+      color: var(--navy);
       margin-bottom: 8px;
     }
 
@@ -161,6 +182,7 @@
 
     .faq-item h3 {
       font-size: 1.02rem;
+      color: var(--navy);
       margin-bottom: 6px;
     }
 
@@ -172,6 +194,7 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
+      background: var(--surface-tint);
       margin-top: 40px;
       padding: 28px 0 40px;
       text-align: center;
@@ -180,13 +203,12 @@
     }
 
     footer a {
-      color: var(--muted);
+      color: var(--navy);
       text-decoration: none;
       margin: 0 10px;
     }
 
     footer a:hover {
-      color: var(--text);
       text-decoration: underline;
     }
   </style>
@@ -194,14 +216,15 @@
 <body>
   <header class="hero">
     <div class="wrap">
+      <!-- Carica logo.png nella radice del repository (o cambia il nome del file qui sotto) -->
+      <img src="Mywolrdmap_logo.png" alt="Logo di My World Map" class="logo" />
       <h1>My World Map</h1>
       <p>
         Personalizza la tua mappa come preferisci: cambia colori e icone, aggiungi i pin dei tuoi luoghi preferiti e salva foto e note.
       </p>
       <div class="cta-group">
         <a href="app.html" class="btn btn-primary">Apri la versione web</a>
-        <!-- Link su Google Play -->
-       <a href="https://play.google.com/store/apps/details?id=com.ale.myworldmap" target="_blank" rel="noopener" class="btn btn-secondary">Scarica su Google Play</a>
+        <a href="https://play.google.com/store/apps/details?id=com.ale.myworldmap" target="_blank" rel="noopener" class="btn btn-secondary">Scarica su Google Play</a>
       </div>
     </div>
   </header>
@@ -211,7 +234,6 @@
       <div class="wrap">
         <h2 class="section-title">Anteprime</h2>
         <div class="shots">
-          <!-- Quando caricherai le immagini, sostituisci i div con: <img src="img1.png" alt="Mappa personalizzata" style="width:100%;border-radius:12px;"> -->
           <div class="shot-box">Screenshot 1 — Mappa e colori personalizzati</div>
           <div class="shot-box">Screenshot 2 — Pin, icone e luoghi salvati</div>
           <div class="shot-box">Screenshot 3 — Foto e note associate ai luoghi</div>
@@ -268,8 +290,6 @@
     <div class="wrap">
       <div>
         <a href="privacy/">Privacy Policy</a>
-        <!-- Quando vorrai aggiungere un link esterno (es. supporto/donazioni), decommenta e inserisci l'URL: -->
-        <!-- <a href="https://TUO-LINK" target="_blank" rel="noopener">Supporta il progetto</a> -->
       </div>
       <p style="margin-top: 10px;">© 2026 My World Map</p>
     </div>
