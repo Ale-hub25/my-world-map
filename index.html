@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My World Map — Personalizza la tua mappa</title>
+  <meta name="description" content="Crea la tua mappa personalizzata con colori, stili di icone, pin dei luoghi preferiti, foto e note. Disponibile su Android e via web." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 64px 0 48px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    /* Sezioni */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* Anteprime / Screenshot */
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .shot-box {
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Features */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+
+    .faq-item h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .faq-item p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    footer a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>My World Map</h1>
+      <p>
+        Personalizza la tua mappa come preferisci: cambia colori e icone, aggiungi i pin dei tuoi luoghi preferiti e salva foto e note.
+      </p>
+      <div class="cta-group">
+        <a href="app.html" class="btn btn-primary">Apri la versione web</a>
+        <!-- Sostituisci # con il link reale della tua app su Google Play -->
+        <a href="#" class="btn btn-secondary">Scarica su Google Play</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <h2 class="section-title">Anteprime</h2>
+        <div class="shots">
+          <!-- Quando caricherai le immagini, sostituisci i div con: <img src="img1.png" alt="Mappa personalizzata" style="width:100%;border-radius:12px;"> -->
+          <div class="shot-box">Screenshot 1 — Mappa e colori personalizzati</div>
+          <div class="shot-box">Screenshot 2 — Pin, icone e luoghi salvati</div>
+          <div class="shot-box">Screenshot 3 — Foto e note associate ai luoghi</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="section-title">Cosa fa l'app</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Personalizzazione visiva</h3>
+            <p>Adatta l'aspetto della mappa ai tuoi gusti con colori e stili di icone differenti.</p>
+          </div>
+          <div class="card">
+            <h3>I tuoi luoghi su mappa</h3>
+            <p>Segna i posti visitati o da visitare posizionando i pin dove ti serve.</p>
+          </div>
+          <div class="card">
+            <h3>Foto e dettagli</h3>
+            <p>Collega foto e appunti personali ai tuoi luoghi per non perdere nessun ricordo.</p>
+          </div>
+          <div class="card">
+            <h3>Android e versione web</h3>
+            <p>Usa l'app su Android oppure aprila direttamente dal browser su PC e iPhone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2 class="section-title">Domande frequenti</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Posso aprirla anche da iPhone o computer?</h3>
+            <p>Sì, cliccando su "Apri la versione web" puoi utilizzarla direttamente nel browser.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Dove vengono salvati i miei dati?</h3>
+            <p>I luoghi, le foto e le impostazioni restano sul tuo dispositivo o browser in base a come utilizzi l'app.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Ci saranno nuove funzioni in futuro?</h3>
+            <p>Sì, il progetto viene aggiornato gradualmente mantenendo l'interfaccia semplice e intuitiva.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <a href="privacy/">Privacy Policy</a>
+        <!-- Quando vorrai aggiungere un link esterno (es. supporto/donazioni), decommenta e inserisci l'URL: -->
+        <!-- <a href="https://TUO-LINK" target="_blank" rel="noopener">Supporta il progetto</a> -->
+      </div>
+      <p style="margin-top: 10px;">© 2026 My World Map</p>
+    </div>
+  </footer>
+</body>
+</html>
