@@ -43,7 +43,7 @@
 
     /* Hero */
     .hero {
-      border-bottom: 1px solid var(--border);
+      border-bottom: none;
       text-align: center;
       padding: 56px 0 48px;
     }
@@ -117,7 +117,7 @@
     }
 
     .section-title {
-      font-size: 1.6rem;
+      font-size: 2rem;
       letter-spacing: -0.015em;
       color: var(--heading);
       margin-bottom: 20px;
@@ -132,36 +132,89 @@
       align-items: stretch;
     }
 
-    .shot-box {
-      background: var(--surface-tint);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    @media (max-width: 768px) {
+      .shots {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .shot-box img {
+    /* Cornice telefono per le anteprime */
+    .phone-frame {
+      background: #050c17;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      border-radius: 30px;
+      padding: 18px 10px 14px;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .phone-frame::before {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      margin: 0 auto 10px;
+    }
+
+    .phone-frame img {
       width: 100%;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 9 / 16;
       object-fit: cover;
-      object-position: center;
-      border-radius: 10px;
+      border-radius: 18px;
       display: block;
       cursor: zoom-in;
     }
 
-    .shot-caption {
-      font-size: 0.9rem;
+    /* Spiegazioni alternate con immagine */
+    .feature-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .feature-row.is-reverse .feature-media {
+      order: -1;
+    }
+
+    .feature-row h3 {
+      font-size: 1.25rem;
+      color: var(--heading);
+      margin-bottom: 8px;
+    }
+
+    .feature-row p {
       color: var(--muted);
-      text-align: center;
+    }
+
+    .feature-media img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      cursor: zoom-in;
     }
 
     @media (max-width: 768px) {
-      .shots {
+      .feature-row {
         grid-template-columns: 1fr;
+      }
+
+      .feature-row.is-reverse .feature-media {
+        order: 0;
       }
     }
 
@@ -203,32 +256,6 @@
       cursor: pointer;
     }
 
-    /* Features */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: 12px;
-      padding: 22px;
-    }
-
-    .card h3 {
-      font-size: 1.1rem;
-      color: var(--heading);
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
     /* FAQ */
     .faq-list {
       display: flex;
@@ -258,7 +285,7 @@
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
+      border-top: none;
       background: var(--surface-tint);
       margin-top: 40px;
       padding: 28px 0 40px;
@@ -298,14 +325,14 @@
       <div class="wrap">
         <h2 class="section-title">Anteprime</h2>
         <div class="shots">
-          <div class="shot-box">
-            <img src="london.png" alt="Mappa e colori personalizzati" />
+          <div class="phone-frame">
+            <img src="miami.png" alt="Mappa e colori personalizzati su My World Map" />
           </div>
-          <div class="shot-box">
-            <img src="rome.png" alt="Pin, icone e luoghi salvati" />
+          <div class="phone-frame">
+            <img src="london.png" alt="Pin, icone e luoghi salvati su My World Map" />
           </div>
-          <div class="shot-box">
-            <img src="scheda_pin.png" alt="Foto e note associate ai luoghi" />
+          <div class="phone-frame">
+            <img src="scheda_pin.png" alt="Scheda pin con foto e note su My World Map" />
           </div>
         </div>
       </div>
@@ -313,24 +340,37 @@
 
     <section>
       <div class="wrap">
-        <h2 class="section-title">Cosa fa l'app</h2>
-        <div class="grid-2">
-          <div class="card">
-            <h3>Personalizzazione visiva</h3>
-            <p>Adatta l'aspetto della mappa ai tuoi gusti con colori e stili di icone differenti.</p>
-          </div>
-          <div class="card">
-            <h3>I tuoi luoghi su mappa</h3>
-            <p>Segna i posti visitati o da visitare posizionando i pin dove ti serve.</p>
-          </div>
-          <div class="card">
-            <h3>Foto e dettagli</h3>
-            <p>Collega foto e appunti personali ai tuoi luoghi per non perdere nessun ricordo.</p>
-          </div>
-          <div class="card">
-            <h3>Android e versione web</h3>
-            <p>Usa l'app su Android oppure aprila direttamente dal browser su PC e iPhone.</p>
-          </div>
+        <h2 class="section-title">Come funziona</h2>
+        <div class="feature-rows">
+          <article class="feature-row">
+            <div>
+              <h3>Mappe con la tua palette</h3>
+              <p>Cambia colori e atmosfera della mappa per dare a ogni viaggio o diario un'identità visiva precisa.</p>
+            </div>
+            <div class="feature-media">
+              <img src="london.png" alt="Dettaglio mappa personalizzata di Londra" />
+            </div>
+          </article>
+
+          <article class="feature-row is-reverse">
+            <div>
+              <h3>Pin e categorie a colpo d'occhio</h3>
+              <p>Segna i posti visitati o da visitare con icone e tag, così ritrovi subito ciò che conta.</p>
+            </div>
+            <div class="feature-media">
+              <img src="rome.png" alt="Dettaglio pin e luoghi su Roma" />
+            </div>
+          </article>
+
+          <article class="feature-row">
+            <div>
+              <h3>Ricordi, foto e note in un solo posto</h3>
+              <p>Apri la scheda di ogni pin per allegare immagini, date e appunti personali senza perdere il contesto.</p>
+            </div>
+            <div class="feature-media">
+              <img src="scheda_pin.png" alt="Schermata Nuovo Pin con foto e note" />
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -375,7 +415,7 @@
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightboxImg');
       const closeBtn = document.getElementById('lightboxClose');
-      const shots = document.querySelectorAll('.shot-box img');
+      const shots = document.querySelectorAll('.phone-frame img, .feature-media img');
 
       shots.forEach((img) => {
         img.addEventListener('click', () => {
@@ -406,4 +446,4 @@
     })();
   </script>
 </body>
-</html>
+</html
