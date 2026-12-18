@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My World Map </title>
+  <title>My World Map</title>
   <meta name="description" content="Crea la tua mappa con colori, stili di icone, pin dei luoghi preferiti, foto, note personalizzabili. Disponibile su Android e via web." />
   <style>
- :root {
-  --bg-top: #1e528a;
-  --bg-bottom: #071426;
-  --surface: rgba(10, 27, 51, 0.78);
-  --surface-tint: rgba(8, 21, 41, 0.65);
-  --text: #ffffff;
-  --muted: #ffffff;
-  --heading: #7dd3fc;
-  --navy: #2563eb;
-  --navy-hover: #3b82f6;
-  --accent: #38bdf8;
-  --border: rgba(255, 255, 255, 0.22);
-}
+    :root {
+      --bg-top: #1e528a;
+      --bg-bottom: #071426;
+      --surface: rgba(10, 27, 51, 0.78);
+      --surface-tint: rgba(8, 21, 41, 0.65);
+      --text: #ffffff;
+      --muted: #e2e8f0;
+      --heading: #7dd3fc;
+      --navy: #2563eb;
+      --navy-hover: #3b82f6;
+      --accent: #38bdf8;
+      --border: rgba(255, 255, 255, 0.22);
+    }
 
     * {
       box-sizing: border-box;
@@ -28,9 +28,11 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.6;
+      min-height: 100vh;
     }
 
     .wrap {
@@ -41,19 +43,18 @@
 
     /* Hero */
     .hero {
-      background: linear-gradient(180deg, #1e528a 0%, #071426 100%);      
       border-bottom: 1px solid var(--border);
       text-align: center;
       padding: 56px 0 48px;
     }
 
     .logo {
-      width: 86px;
+      width: 90px;
       height: 86px;
       object-fit: cover;
       border-radius: 20px;
-      border: 2px solid var(--surface);
-      box-shadow: 0 8px 24px rgba(15, 41, 74, 0.14);
+      border: 2px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       margin: 0 auto 18px;
       display: block;
     }
@@ -62,7 +63,7 @@
       font-size: 2.5rem;
       line-height: 1.15;
       letter-spacing: -0.025em;
-      color: var(--navy);
+      color: var(--heading);
       margin-bottom: 14px;
     }
 
@@ -101,13 +102,13 @@
 
     .btn-secondary {
       background: var(--surface);
-      color: var(--navy);
-      border: 1px solid #b8c9dc;
+      color: #ffffff;
+      border: 1px solid var(--border);
     }
 
     .btn-secondary:hover {
       background: var(--surface-tint);
-      border-color: var(--navy);
+      border-color: var(--accent);
     }
 
     /* Sezioni */
@@ -118,50 +119,89 @@
     .section-title {
       font-size: 1.6rem;
       letter-spacing: -0.015em;
-      color: var(--navy);
+      color: var(--heading);
       margin-bottom: 20px;
       text-align: center;
     }
 
     /* Anteprime / Screenshot */
     .shots {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  align-items: stretch;
-}
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
 
-.shot-box {
-  background: rgba(15, 23, 42, 0.55);
-  border: 1px dashed rgba(255, 255, 255, 0.25);
-  border-radius: 16px;
-  padding: 12px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+    .shot-box {
+      background: var(--surface-tint);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-.shot-box img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 10px;
-  display: block;
-}
+    .shot-box img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 10px;
+      display: block;
+      cursor: zoom-in;
+    }
 
-.shot-caption {
-  font-size: 0.9rem;
-  color: #e2e8f0;
-  text-align: center;
-}
+    .shot-caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
 
-@media (max-width: 768px) {
-  .shots {
-    grid-template-columns: 1fr;
-  }
-}
+    @media (max-width: 768px) {
+      .shots {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 20, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 9999;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+    }
 
     /* Features */
     .grid-2 {
@@ -173,14 +213,14 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--navy);
+      border-top: 3px solid var(--accent);
       border-radius: 12px;
       padding: 22px;
     }
 
     .card h3 {
       font-size: 1.1rem;
-      color: var(--navy);
+      color: var(--heading);
       margin-bottom: 8px;
     }
 
@@ -207,7 +247,7 @@
 
     .faq-item h3 {
       font-size: 1.02rem;
-      color: var(--navy);
+      color: var(--heading);
       margin-bottom: 6px;
     }
 
@@ -228,7 +268,7 @@
     }
 
     footer a {
-      color: var(--navy);
+      color: var(--heading);
       text-decoration: none;
       margin: 0 10px;
     }
@@ -244,7 +284,7 @@
       <img src="Myworldmap_logo.png" alt="Logo di My World Map" class="logo" />
       <h1>My World Map</h1>
       <p>
-        Il tuo diario geografico personale per creare la una mappa con colori, stili di icone, pin dei luoghi preferiti, foto, note personalizzabili. Disponibile su Android e via web.
+        Il tuo diario geografico personale per creare la tua mappa con colori, stili di icone, pin dei luoghi preferiti, foto, note personalizzabili. Disponibile su Android e via web.
       </p>
       <div class="cta-group">
         <a href="app.html" class="btn btn-primary">Apri la versione web</a>
@@ -256,18 +296,20 @@
   <main>
     <section>
       <div class="wrap">
-      <h2 class="section-title">Anteprime</h2>
-<div class="shots">
-  <div class="shot-box">
-    <img src="london.png" alt="Mappa e colori personalizzati" />
-  </div>
-  <div class="shot-box">
-    <img src="rome.png" alt="Pin, icone e luoghi salvati" />
-  </div>
-  <div class="shot-box">
-    <img src="scheda_pin.png" alt="Foto e note associate ai luoghi" />
-  </div>
-</div>
+        <h2 class="section-title">Anteprime</h2>
+        <div class="shots">
+          <div class="shot-box">
+            <img src="london.png" alt="Mappa e colori personalizzati" />
+          </div>
+          <div class="shot-box">
+            <img src="rome.png" alt="Pin, icone e luoghi salvati" />
+          </div>
+          <div class="shot-box">
+            <img src="scheda_pin.png" alt="Foto e note associate ai luoghi" />
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section>
       <div class="wrap">
@@ -322,5 +364,46 @@
       <p style="margin-top: 10px;">© 2026 My World Map</p>
     </div>
   </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Chiudi anteprima">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script>
+    (() => {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const closeBtn = document.getElementById('lightboxClose');
+      const shots = document.querySelectorAll('.shot-box img');
+
+      shots.forEach((img) => {
+        img.addEventListener('click', () => {
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt || 'Anteprima';
+          lightbox.classList.add('is-open');
+          lightbox.setAttribute('aria-hidden', 'false');
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightboxImg.src = '';
+      }
+
+      closeBtn.addEventListener('click', closeLightbox);
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
