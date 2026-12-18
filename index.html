@@ -89,27 +89,11 @@
       font-weight: 600;
       text-decoration: none;
       font-size: 1rem;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.18s ease;
     }
 
-    .btn-primary {
-      background: var(--navy);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--navy-hover);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: #ffffff;
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-tint);
-      border-color: var(--accent);
+    .btn:hover {
+      transform: scale(1.04);
     }
 
     /* Sezioni */
@@ -139,7 +123,6 @@
       }
     }
 
-    /* Cornice telefono per le anteprime */
     .phone-frame {
       background: #050c17;
       border: 2px solid rgba(255, 255, 255, 0.24);
@@ -147,6 +130,13 @@
       padding: 18px 10px 14px;
       position: relative;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .phone-frame:hover {
+      transform: scale(1.03);
+      border-color: var(--accent);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
     }
 
     .phone-frame::before {
@@ -162,7 +152,7 @@
     .phone-frame img {
   width: 100%;
   aspect-ratio: 9 / 16;
-  max-height: 440px;
+  max-height: 520px;
   object-fit: cover; /* oppure contain per non tagliare nulla */
   border-radius: 18px;
   display: block;
@@ -220,43 +210,6 @@
       }
     }
 
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 8, 20, 0.92);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      z-index: 9999;
-    }
-
-    .lightbox.is-open {
-      display: flex;
-    }
-
-    .lightbox img {
-      max-width: 95vw;
-      max-height: 90vh;
-      border-radius: 12px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
-    }
-
-    .lightbox-close {
-      position: fixed;
-      top: 18px;
-      right: 22px;
-      width: 44px;
-      height: 44px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.85);
-      color: #ffffff;
-      font-size: 26px;
-      line-height: 1;
-      cursor: pointer;
-    }
 
     /* FAQ */
     .faq-list {
@@ -305,6 +258,24 @@
     footer a:hover {
       text-decoration: underline;
     }
+	
+	.cta-group a[href="app.html"] {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 10px;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: background-color 0.15s ease, transform 0.18s ease;
+    }
+
+    .cta-group a[href="app.html"]:hover {
+      background-color: #3b82f6;
+      color: #ffffff;
+      transform: scale(1.04);
+    }
   </style>
 </head>
 <body>
@@ -315,9 +286,11 @@
       <p>
         Il tuo diario geografico personale dove creare mappe con colori, stili di icone, pin dei luoghi preferiti, foto, note personalizzabili. Disponibile su Android e via web.
       </p>
-      <div class="cta-group">
+     <div class="cta-group">
         <a href="app.html" class="btn btn-primary">Apri la versione web</a>
-        <a href="https://play.google.com/store/apps/details?id=com.ale.myworldmap" target="_blank" rel="noopener" class="btn btn-secondary">Scarica su Google Play</a>
+        <a href="https://play.google.com/store/apps/details?id=com.ale.myworldmap" target="_blank" rel="noopener" class="store-badge">
+          <img src="google-play-badge.svg" alt="Disponibile su Google Play" />
+        </a>
       </div>
     </div>
   </header>
@@ -407,45 +380,12 @@
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Chiudi anteprima">&times;</button>
-    <img id="lightboxImg" src="" alt="" />
-  </div>
-
   <script>
     (() => {
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightboxImg');
       const closeBtn = document.getElementById('lightboxClose');
       const shots = document.querySelectorAll('.phone-frame img, .feature-media img');
-
-      shots.forEach((img) => {
-        img.addEventListener('click', () => {
-          lightboxImg.src = img.currentSrc || img.src;
-          lightboxImg.alt = img.alt || 'Anteprima';
-          lightbox.classList.add('is-open');
-          lightbox.setAttribute('aria-hidden', 'false');
-        });
-      });
-
-      function closeLightbox() {
-        lightbox.classList.remove('is-open');
-        lightbox.setAttribute('aria-hidden', 'true');
-        lightboxImg.src = '';
-      }
-
-      closeBtn.addEventListener('click', closeLightbox);
-
-      lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
-          closeLightbox();
-        }
-      });
-    })();
   </script>
 </body>
 </html
