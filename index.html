@@ -258,24 +258,53 @@
     footer a:hover {
       text-decoration: underline;
     }
-	
-	.cta-group a[href="app.html"] {
-      display: inline-block;
-      padding: 13px 24px;
-      border-radius: 10px;
-      background-color: #2563eb;
-      color: #ffffff;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      transition: background-color 0.15s ease, transform 0.18s ease;
-    }
+	.cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+}
 
-    .cta-group a[href="app.html"]:hover {
-      background-color: #3b82f6;
-      color: #ffffff;
-      transform: scale(1.04);
-    }
+.cta-group a[href*="app"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.15s ease, transform 0.18s ease;
+}
+
+.cta-group a[href*="app"]:hover {
+  background-color: #3b82f6;
+  color: #ffffff;
+  transform: scale(1.04);
+}
+
+.cta-group a[href*="play.google.com"] {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  transition: transform 0.18s ease;
+}
+
+.cta-group a[href*="play.google.com"]:hover {
+  transform: scale(1.04);
+}
+
+.cta-group a[href*="play.google.com"] img {
+  height: 50px;
+  width: auto;
+  max-width: none;
+  display: block;
+}
   </style>
 </head>
 <body>
