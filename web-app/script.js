@@ -50,6 +50,7 @@ const translations = {
         phWishlistCity: "Aggiungi posto o città da visitare...",
         lblVisitedCities: "✈️ Città Visitate & Diario", btnSaveProfile: "Salva Profilo", openDiary: "📖 Luoghi Visitati e Diario di Viaggio",
 
+        statsTitle: "📊 Statistiche",
         statsExploredCities: "🏙️ Città esplorate:", statsExploredCountries: "🌍 Paesi esplorati:",
         statsMarkedPlaces: "📍 Luoghi segnati:", statsMainCities: "🏠 Città principali:",
         statsAirportsUsed: "✈️ Aeroporti usati:", statMostActiveYear: "Anno più attivo",
@@ -157,6 +158,7 @@ const translations = {
         phWishlistCity: "Add place or city to visit...",
         lblVisitedCities: "✈️ Visited Cities & Diary", btnSaveProfile: "Save Profile", openDiary: "📖 Visited Places and Travel Diary",
 
+        statsTitle: "📊 Statistics",
         statsExploredCities: "🏙️ Explored cities:", statsExploredCountries: "🌍 Explored countries:",
         statsMarkedPlaces: "📍 Marked places:", statsMainCities: "🏠 Main cities:",
         statsAirportsUsed: "✈️ Airports used:", statMostActiveYear: "Most active year",
