@@ -109,12 +109,50 @@
       text-align: center;
     }
 
-    /* Anteprime / Screenshot */
+    /* Anteprime / Screenshot (carosello PC + mobile) */
     .shots {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
       gap: 18px;
+      padding: 6px 12px 18px;
       align-items: stretch;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .shots::-webkit-scrollbar {
+	.shots > .phone-frame {
+   flex: 0 0 270px;
+   max-width: 300px;
+   scroll-snap-align: start;
+ }
+      display: none; 
+    }
+
+    /* Pallini sotto al carosello */
+    .shots-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .shots-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .shots-dot.is-active {
+      background: var(--heading);
+      transform: scale(1.25);
     }
 
     .phone-frame {
@@ -322,7 +360,7 @@
     display: none;
   }
 
-  .shots > * {
+   .shots > .phone-frame
     flex: 0 0 78%;
     max-width: 320px;
     scroll-snap-align: center;
@@ -349,25 +387,25 @@
 
   <main>
     <section>
-      <div class="wrap">
-        <h2 class="section-title">Anteprime</h2>
-        <div class="shots">
-          <div class="phone-frame">
-            <img src="assets/miami.png" alt="Mappa e colori personalizzati su My World Map" />
-          </div>
-          <div class="phone-frame">
-            <img src="assets/london.png" alt="Pin, icone e luoghi salvati su My World Map" />
-          </div>
-          <div class="phone-frame">
-            <img src="assets/airport.png" alt="Scheda pin con foto e note su My World Map" />
-          </div>
-			<div class="phone-frame">
-            <img src="" alt="Nuova anteprima su My World Map" />
-          </div>
-			<div class="phone-frame">
-            <img src="" alt="Nuova anteprima su My World Map" />
-          </div>
-       </div>
+     <div class="shots">
+     <div class="phone-frame">
+       <img src="assets/miami.png" alt="Mappa e colori personalizzati su My World Map" />
+     </div>
+     <div class="phone-frame">
+       <img src="assets/london.png" alt="Pin, icone e luoghi salvati su My World Map" />
+     </div>
+     <div class="phone-frame">
+       <img src="assets/airport.png" alt="Scheda pin con foto e note su My World Map" />
+     </div>
+     <div class="phone-frame">
+       <img src="" alt="Nuova anteprima su My World Map" />
+     </div>
+     <div class="phone-frame">
+       <img src="" alt="Nuova anteprima su My World Map" />
+     </div>
+   </div>
+   <div class="shots-dots" id="shotsDots" aria-label="Navigazione anteprime"></div>
+ </div> 
     </section>
 
     <section>
@@ -439,10 +477,40 @@
 
   <script>
     (() => {
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightboxImg');
-      const closeBtn = document.getElementById('lightboxClose');
-      const shots = document.querySelectorAll('.phone-frame img, .feature-media img');
+      const track = document.querySelector('.shots');
+      const dotsWrap = document.getElementById('shotsDots');
+      if (!track || !dotsWrap) return;
+
+      const items = Array.from(track.querySelectorAll('.phone-frame'));
+      const dots = items.map((item, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'shots-dot' + (i === 0 ? ' is-active' : '');
+        dot.setAttribute('aria-label', `Vai all'anteprima ${i + 1}`);
+        dot.addEventListener('click', () => {
+          item.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+        dotsWrap.appendChild(dot);
+        return dot;
+      });
+
+      const updateActiveDot = () => {
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let closestIndex = 0;
+        let minDist = Infinity;
+        items.forEach((item, i) => {
+          const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+          const dist = Math.abs(center - itemCenter);
+          if (dist < minDist) {
+            minDist = dist;
+            closestIndex = i;
+          }
+        });
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === closestIndex));
+      };
+
+      track.addEventListener('scroll', updateActiveDot, { passive: true });
+    })();
   </script>
 </body>
-</html
+ </html>
