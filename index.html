@@ -117,12 +117,6 @@
       align-items: stretch;
     }
 
-    @media (max-width: 768px) {
-      .shots {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .phone-frame {
       background: #050c17;
       border: 2px solid rgba(255, 255, 255, 0.24);
@@ -152,7 +146,7 @@
     .phone-frame img {
   width: 100%;
   aspect-ratio: 9 / 16;
-  max-height: 550px;
+  max-height: 520px;
   object-fit: cover; /* oppure contain per non tagliare nulla */
   border-radius: 18px;
   display: block;
@@ -312,10 +306,8 @@
 .cta-group a[href*="play.google.com"] img { height: 52px; width: auto; display: block; }
 
 @media (max-width: 768px) {
-  .shots-grid,
-  .phones-grid,
-  .preview-grid {
-    display: flex;
+  .shots {
+    display: flex !important;
     flex-direction: row;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -325,15 +317,11 @@
     scrollbar-width: none;
   }
 
-  .shots-grid::-webkit-scrollbar,
-  .phones-grid::-webkit-scrollbar,
-  .preview-grid::-webkit-scrollbar {
+  .shots::-webkit-scrollbar {
     display: none;
   }
 
-  .shots-grid > *,
-  .phones-grid > *,
-  .preview-grid > * {
+  .shots > * {
     flex: 0 0 78%;
     max-width: 320px;
     scroll-snap-align: center;
