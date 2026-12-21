@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My World Map</title>
-  <meta name="description" content="Il tuo diario geografico personale dove creare mappe con colori, stili di icone, pin dei luoghi preferiti, foto, note personalizzabili. Disponibile su Android e via web.
-      </p>" />
+  <meta name="description" content="Il tuo diario geografico personale dove creare mappe con colori, stili di icone, pin dei luoghi preferiti, foto, note personalizzabili. Disponibile su Android e via web." />
   <style>
     :root {
       --bg-top: #1e528a;
@@ -123,12 +122,13 @@
     }
 
     .shots::-webkit-scrollbar {
-	.shots > .phone-frame {
-   flex: 0 0 270px;
-   max-width: 300px;
-   scroll-snap-align: start;
- }
-      display: none; 
+      display: none;
+    }
+
+    .shots > .phone-frame {
+      flex: 0 0 270px;
+      max-width: 300px;
+      scroll-snap-align: start;
     }
 
     /* Pallini sotto al carosello */
@@ -182,14 +182,14 @@
     }
 
     .phone-frame img {
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  max-height: 580px;
-  object-fit: cover; /* oppure contain per non tagliare nulla */
-  border-radius: 18px;
-  display: block;
-  cursor: zoom-in;
-}
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 580px;
+      object-fit: cover; /* oppure contain per non tagliare nulla */
+      border-radius: 18px;
+      display: block;
+      cursor: zoom-in;
+    }
 
     /* Spiegazioni alternate con immagine */
     .feature-rows {
@@ -387,25 +387,26 @@
 
   <main>
     <section>
-     <div class="shots">
-     <div class="phone-frame">
-       <img src="assets/miami.png" alt="Mappa e colori personalizzati su My World Map" />
-     </div>
-     <div class="phone-frame">
-       <img src="assets/london.png" alt="Pin, icone e luoghi salvati su My World Map" />
-     </div>
-     <div class="phone-frame">
-       <img src="assets/airport.png" alt="Scheda pin con foto e note su My World Map" />
-     </div>
-     <div class="phone-frame">
-       <img src="assets/praga.png" alt="Nuova anteprima su My World Map" />
-     </div>
-     <div class="phone-frame">
-       <img src="assets/lisbona.png" alt="Nuova anteprima su My World Map" />
-     </div>
-   </div>
-   <div class="shots-dots" id="shotsDots" aria-label="Navigazione anteprime"></div>
- </div> 
+      <div class="wrap">
+        <div class="shots">
+          <div class="phone-frame">
+            <img src="assets/miami.png" alt="Mappa e colori personalizzati su My World Map" />
+          </div>
+          <div class="phone-frame">
+            <img src="assets/london.png" alt="Pin, icone e luoghi salvati su My World Map" />
+          </div>
+          <div class="phone-frame">
+            <img src="assets/airport.png" alt="Scheda pin con foto e note su My World Map" />
+          </div>
+          <div class="phone-frame">
+            <img src="assets/praga.png" alt="Nuova anteprima su My World Map" />
+          </div>
+          <div class="phone-frame">
+            <img src="assets/lisbona.png" alt="Nuova anteprima su My World Map" />
+          </div>
+        </div>
+        <div class="shots-dots" id="shotsDots" aria-label="Navigazione anteprime"></div>
+      </div>
     </section>
 
     <section>
@@ -513,4 +514,4 @@
     })();
   </script>
 </body>
- </html
+</html>
