@@ -6,6 +6,7 @@
   <title>My World Map</title>
   <meta name="description" content="Il tuo diario geografico personale dove creare mappe con colori, stili di icone, pin dei luoghi preferiti, foto, note personalizzabili. Disponibile su Android e via web." />
   <style>
+    html { scroll-behavior: smooth; }
     :root {
       --bg-top: #1e528a;
       --bg-bottom: #071426;
@@ -572,7 +573,7 @@
   </header>
 
   <main>
-    <section>
+    <section id="anteprime">
       <div class="wrap">
         <div class="shots">
           <div class="phone-frame">
@@ -595,7 +596,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="funzioni">
       <div class="wrap">
         <h2 class="section-title">Come funziona</h2>
         <div class="feature-rows">
@@ -632,7 +633,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="faq">
       <div class="wrap">
         <h2 class="section-title">Domande frequenti</h2>
         <div class="faq-list">
@@ -700,7 +701,4 @@
         dots.forEach((d, i) => d.classList.toggle('is-active', i === closestIndex));
       };
 
-      track.addEventListener('scroll', updateActiveDot, { passive: true });
-    })();
-  </script>
-</body>
+      track.addEventListener('
