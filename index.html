@@ -730,4 +730,91 @@
           <div class="faq-item">
             <h3>Posso aprire l'app anche da iPhone o computer?</h3>
             <p>Sì, cliccando su "Apri la versione web" puoi utilizzarla direttamente nel browser.</p>
+			  </div>
+          <div class="faq-item">
+            <h3>Dove vengono salvati i miei dati?</h3>
+            <p>I luoghi, le foto e le impostazioni restano sul tuo dispositivo o browser in base a come utilizzi l'app.</p>
+          </div>
+			<div class="faq-item">
+            <h3>Posso trasferire i miei dati su un altro dispositivo?</h3>
+            <p>Sì, nelle impostazioni trovi la funzione esporta/importa dati JSON che ti permette di trasferire i tuoi dati da un dipositivo a un altro (tranne le fotografie)</p>
+          </div>
+          <div class="faq-item">
+            <h3>Verranno aggiunte nuove funzioni in futuro?</h3>
+            <p>Sì, il progetto viene aggiornato gradualmente mantenendo l'interfaccia semplice e intuitiva.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+	
+    <section id="contatti">
+  <div class="wrap">
+    <h2 class="section-title">Contatti</h2>
+    <div class="contact-card">
+      <p>
+        Hai suggerimenti, domande o vuoi segnalare un problema?
+        Mi fa piacere ricevere feedback e idee per migliorare My World Map.
+      </p>
+      <div>
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=myworldmap.support@gmail.com&su=Feedback%20My%20World%20Map"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-email"
+        >
+          myworldmap.support@gmail.com
+        </a>
+      </div>
+</section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <a href="privacy/">Privacy Policy</a>
+      </div>
+      <p style="margin-top: 10px;">© 2026 My World Map</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const track = document.querySelector('.shots');
+      const dotsWrap = document.getElementById('shotsDots');
+      if (!track || !dotsWrap) return;
+
+      const items = Array.from(track.querySelectorAll('.phone-frame'));
+      const dots = items.map((item, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'shots-dot' + (i === 0 ? ' is-active' : '');
+        dot.setAttribute('aria-label', `Vai all'anteprima ${i + 1}`);
+        dot.addEventListener('click', () => {
+          item.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+        dotsWrap.appendChild(dot);
+        return dot;
+      });
+
+      const updateActiveDot = () => {
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let closestIndex = 0;
+        let minDist = Infinity;
+        items.forEach((item, i) => {
+          const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+          const dist = Math.abs(center - itemCenter);
+          if (dist < minDist) {
+            minDist = dist;
+            closestIndex = i;
+          }
+        });
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === closestIndex));
+      };
+
+      track.addEventListener('scroll', updateActiveDot, { passive: true });
+    })();
+  </script>
+</body>
+</html>
+
       
