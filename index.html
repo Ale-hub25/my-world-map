@@ -608,6 +608,26 @@
     .btn-primary:hover {
       background: linear-gradient(135deg, #329cff, #2075df);
     }
+	/* Trailer verticale 9:16 */
+    .trailer-box {
+      max-width: 360px;
+      margin: 0 auto;
+      padding: 12px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(28, 57, 86, 0.96), rgba(5, 16, 31, 0.98));
+      border: 1px solid rgba(185, 222, 255, 0.28);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+    }
+
+    .trailer-video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 620px;
+      display: block;
+      border-radius: 20px;
+      background: #071321;
+      object-fit: cover;
+    }
 	</style>
 </head>
 <body>
@@ -707,6 +727,21 @@
               <img src="assets/scheda_pin.png" alt="Schermata Nuovo Pin con foto e note" />
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+	<section id="trailer">
+      <div class="wrap">
+        <h2 class="section-title">Trailer</h2>
+        <div class="trailer-box">
+          <video
+            class="trailer-video"
+            src="assets/Trailer_MyWorldMap.mp4"
+            poster="assets/miami.png"
+            controls
+            playsinline
+            preload="metadata"
+          ></video>
         </div>
       </div>
     </section>
