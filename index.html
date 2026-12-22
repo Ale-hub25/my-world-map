@@ -185,7 +185,7 @@
       width: 100%;
       aspect-ratio: 9 / 16;
       max-height: 580px;
-      object-fit: cover; /* oppure contain per non tagliare nulla */
+      object-fit: contain;\n      background: #071321;
       border-radius: 18px;
       display: block;
       cursor: zoom-in;
@@ -451,7 +451,7 @@
       box-shadow:0 28px 70px rgba(0,0,0,.48);
     }
     .visual-card img {
-      display:block; width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:19px;
+      display:block; width:100%; aspect-ratio:9/16; object-fit:contain; background:#071321; border-radius:19px;
     }
     .visual-card-main { position:relative; z-index:2; transform:translate(-18px,5px) rotate(-5deg); }
     .visual-card-back { z-index:1; transform:translate(92px,-20px) rotate(8deg) scale(.92); opacity:.78; }
@@ -704,4 +704,3 @@
     })();
   </script>
 </body>
-</html>
