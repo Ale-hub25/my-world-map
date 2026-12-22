@@ -531,7 +531,83 @@
     @media (prefers-reduced-motion:reduce) {
       *, *::before, *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; }
     }
-\n  </style>
+	
+	/* Novità e aggiornamenti */
+    .update-card {
+      max-width: 740px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(13, 35, 61, 0.9), rgba(7, 22, 40, 0.9));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.16);
+    }
+
+    .update-version {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(67, 199, 245, 0.14);
+      border: 1px solid rgba(67, 199, 245, 0.35);
+      color: var(--heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .update-card h3 {
+      font-size: 1.2rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .update-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Contatti */
+    .contact-card {
+      max-width: 740px;
+      margin: 0 auto;
+      text-align: center;
+      background: rgba(10, 28, 49, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 18px;
+    }
+
+    .contact-email {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: var(--heading);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .contact-email:hover {
+      text-decoration: underline;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1685ee, #1760c7);
+      color: #ffffff;
+      border: 1px solid rgba(105, 198, 255, 0.35);
+      box-shadow: 0 10px 28px rgba(13, 105, 205, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #329cff, #2075df);
+    }
+	</style>
 </head>
 <body>
   <header class="hero">
@@ -554,7 +630,7 @@
           <h1>Ogni luogo ha una storia.<br /><span>La tua.</span></h1>
           <p>My World Map è il tuo diario geografico personale: salva i luoghi importanti, personalizza la mappa e raccogli foto e ricordi in un unico spazio.</p>
           <div class="cta-group">
-            <a href="web-app/app.html" class="btn btn-primary">Apri la versione web <span aria-hidden="true">→</span></a>
+            <a href="web-app/app.html" class="btn btn-primary">Apri la versione web <span aria-hidden="true">🌐</span></a>
             <a href="https://play.google.com/store/apps/details?id=com.ale.myworldmap" target="_blank" rel="noopener" class="store-badge">
               <img src="assets/Badge_GetItOnGP.png" alt="Disponibile su Google Play" />
             </a>
@@ -632,6 +708,20 @@
         </div>
       </div>
     </section>
+		
+<section id="novita">
+      <div class="wrap">
+        <h2 class="section-title">Novità e aggiornamenti</h2>
+        <div class="update-card">
+          <span class="update-version">Versione 1.4</span>
+          <h3>My World Map continua a evolversi</h3>
+          <p>
+            Il progetto è in continuo aggiornamento: verranno introdotte nuove funzionalità,
+            miglioramenti grafici e correzioni per rendere l'esperienza sempre più completa.
+          </p>
+        </div>
+      </div>
+    </section>
 
     <section id="faq">
       <div class="wrap">
@@ -640,65 +730,4 @@
           <div class="faq-item">
             <h3>Posso aprire l'app anche da iPhone o computer?</h3>
             <p>Sì, cliccando su "Apri la versione web" puoi utilizzarla direttamente nel browser.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Dove vengono salvati i miei dati?</h3>
-            <p>I luoghi, le foto e le impostazioni restano sul tuo dispositivo o browser in base a come utilizzi l'app.</p>
-          </div>
-			<div class="faq-item">
-            <h3>Posso trasferire i miei dati su un altro dispositivo?</h3>
-            <p>Sì, nelle impostazioni trovi la funzione esporta/importa dati JSON che ti permette di trasferire i tuoi dati da un dipositivo a un altro (tranne le fotografie)</p>
-          </div>
-          <div class="faq-item">
-            <h3>Verranno aggiunte nuove funzioni in futuro?</h3>
-            <p>Sì, il progetto viene aggiornato gradualmente mantenendo l'interfaccia semplice e intuitiva.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <div>
-        <a href="privacy/">Privacy Policy</a>
-      </div>
-      <p style="margin-top: 10px;">© 2026 My World Map</p>
-    </div>
-  </footer>
-
-  <script>
-    (() => {
-      const track = document.querySelector('.shots');
-      const dotsWrap = document.getElementById('shotsDots');
-      if (!track || !dotsWrap) return;
-
-      const items = Array.from(track.querySelectorAll('.phone-frame'));
-      const dots = items.map((item, i) => {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'shots-dot' + (i === 0 ? ' is-active' : '');
-        dot.setAttribute('aria-label', `Vai all'anteprima ${i + 1}`);
-        dot.addEventListener('click', () => {
-          item.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        });
-        dotsWrap.appendChild(dot);
-        return dot;
-      });
-
-      const updateActiveDot = () => {
-        const center = track.scrollLeft + track.clientWidth / 2;
-        let closestIndex = 0;
-        let minDist = Infinity;
-        items.forEach((item, i) => {
-          const itemCenter = item.offsetLeft + item.offsetWidth / 2;
-          const dist = Math.abs(center - itemCenter);
-          if (dist < minDist) {
-            minDist = dist;
-            closestIndex = i;
-          }
-        });
-        dots.forEach((d, i) => d.classList.toggle('is-active', i === closestIndex));
-      };
-
-      track.addEventListener('
+      
