@@ -630,6 +630,13 @@
     }
 	/* Pulsante Ko-fi nel menu */
 .nav-support {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    line-height: 1.1;
     background: #ffffff;
     color: #0b2545 !important;
     padding: 10px 16px;
@@ -643,6 +650,13 @@
     background: #38bdf8;
     color: #071426 !important;
     transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .nav-support {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
 }
 	</style>
 </head>
@@ -859,16 +873,3 @@
           const dist = Math.abs(center - itemCenter);
           if (dist < minDist) {
             minDist = dist;
-            closestIndex = i;
-          }
-        });
-        dots.forEach((d, i) => d.classList.toggle('is-active', i === closestIndex));
-      };
-
-      track.addEventListener('scroll', updateActiveDot, { passive: true });
-    })();
-  </script>
-</body>
-</html>
-
-      
